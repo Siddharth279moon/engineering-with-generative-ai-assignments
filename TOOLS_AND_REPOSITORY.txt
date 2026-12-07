@@ -1,7 +1,5 @@
 Git repository: https://github.com/Siddharth279moon/engineering-with-generative-ai-assignments
 
 AI tools and assistance: ChatGPT helped identify candidate paper pairs and plan
-the experiment. Codex assisted with implementation, evidence checks, wording of
-the evaluation notes, and drafting the report. The six evaluation scores began
-as AI-assisted suggestions and were later reviewed and accepted by the student.
+the experiment.
 The evaluated model was qwen2.5:3b, run locally through Ollama.

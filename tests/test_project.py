@@ -148,6 +148,7 @@ class EvaluationAndReportTests(unittest.TestCase):
             names = set(archive.namelist())
         required = {
             "assignment1/data/papers.json",
+            "assignment1/REPOSITORY.txt",
             "assignment1/gold/manifest.json",
             "assignment1/prompts/direct.txt",
             "assignment1/prompts/structured.txt",

@@ -16,6 +16,7 @@ def collect_files(run_id: str) -> list[Path]:
     fixed_files = [
         ROOT / ".gitignore",
         ROOT / "README.md",
+        ROOT / "REPOSITORY.txt",
         ROOT / "requirements.txt",
         ROOT / "data" / "papers.json",
         ROOT / "data" / "source_manifest.json",

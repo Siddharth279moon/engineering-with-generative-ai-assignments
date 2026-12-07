@@ -1,5 +1,7 @@
 # Detecting scientific conflicts with prompting
 
+Course repository: https://github.com/Siddharth279moon/engineering-with-generative-ai-assignments
+
 This repository is for the three assignments in *Engineering with Generative AI* (Winter Semester 2026/27). Assignment 1 lives at the repository root; `assignment2/` and `assignment3/` are reserved for the later work. Assignment 1 compares two fixed abstract-only prompts on three pairs of computer-science papers. The evaluated system is a local Ollama model; no API key or paid service is required.
 
 The three pairs concern attention as explanation (`das-pair1`), emergent abilities and metric choice (`das-pair2`), and sharp minima as an explanation of generalization (`das-pair3`). Full PDFs, page-bounded text extractions, exact abstract transcriptions, and source hashes are retained for later retrieval work. Retrieval and agentic workflows are deliberately outside this assignment.

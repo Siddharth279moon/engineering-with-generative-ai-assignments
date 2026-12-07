@@ -1,0 +1,3 @@
+Engineering with Generative AI assignments
+Git repository: https://github.com/Siddharth279moon/engineering-with-generative-ai-assignments
+Assignment 1 is at the repository root. Assignments 2 and 3 will use the same repository.

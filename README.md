@@ -48,7 +48,7 @@ python -m src.acquire
 python -m src.source_tools --json
 ```
 
-The acquisition command keeps existing files unless `--overwrite` is supplied and rejects non-PDF responses. Source PDFs are kept locally but ignored by Git to avoid redistributing third-party papers; the manifest records official URLs and hashes. Source validation verifies the PDF header and page count, extracts every page with a visible boundary marker, and rewrites `data/source_manifest.json`. The abstract README documents the limited typography normalization. Do not replace an abstract with a summary.
+The acquisition command keeps existing files unless `--overwrite` is supplied and rejects non-PDF responses. Source PDFs are kept locally but ignored by Git to avoid redistributing third-party papers; the manifest records official URLs and hashes. Source validation verifies the PDF header and page count, extracts every page with a visible boundary marker, and rewrites `data/source_manifest.json`. The abstract files contain transcriptions with limited typography normalization, not summaries.
 
 ## Reference answers and prompts
 

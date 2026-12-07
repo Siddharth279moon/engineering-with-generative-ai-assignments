@@ -134,7 +134,10 @@ class EvaluationAndReportTests(unittest.TestCase):
     def test_final_report_is_two_pages_with_provenance(self) -> None:
         pdf_path = ROOT / "output" / "pdf" / "report.pdf"
         self.assertEqual(2, len(PdfReader(pdf_path).pages))
-        source = (ROOT / "report" / "report.md").read_text(encoding="utf-8")
+        report_source = ROOT / "report" / "report.md"
+        if not report_source.exists():
+            report_source = ROOT / "report" / "report.txt"
+        source = report_source.read_text(encoding="utf-8")
         self.assertIn("six scores began as AI-assisted suggestions", source)
         self.assertIn("I checked them and agreed with them", source)
         self.assertIn("note wording", source)
@@ -149,18 +152,21 @@ class EvaluationAndReportTests(unittest.TestCase):
             names = set(archive.namelist())
         required = {
             "assignment1/data/papers.json",
-            "assignment1/REPOSITORY.txt",
+            "assignment1/README.txt",
+            "assignment1/TOOLS_AND_REPOSITORY.txt",
             "assignment1/gold/manifest.json",
             "assignment1/prompts/direct.txt",
             "assignment1/prompts/structured.txt",
             "assignment1/evaluation/primary-20261207.csv",
             "assignment1/evaluation/primary-20261207-provenance.json",
-            "assignment1/report/report.md",
+            "assignment1/report/report.txt",
+            "assignment1/evaluation/primary-20261207-review.txt",
             "assignment1/output/pdf/report.pdf",
             "assignment1/outputs/submission/primary-20261207/summary.json",
             "assignment1/SUBMISSION_MANIFEST.json",
         }
         self.assertTrue(required <= names)
+        self.assertFalse(any(name.lower().endswith(".md") for name in names))
         self.assertEqual(6, len([name for name in names if "/parsed_outputs/" in name]))
         forbidden = ("/.git/", "/data/pdfs/", "/outputs/runs/", "__pycache__", "/tmp/", ".venv")
         self.assertFalse(any(any(token in name for token in forbidden) for name in names))

@@ -116,7 +116,7 @@ Create the final allowlisted submission archive after the report passes inspecti
 python -m src.create_submission --run-id primary-20261207 --overwrite
 ```
 
-The ZIP includes frozen labels, bibliographic metadata, abstracts and extracted text, fixed prompts, all six parsed outputs and request records, configuration, evaluation with provenance, the final report, tests, and reproducible source code. It excludes paper PDFs, raw server-response bulk, Git metadata, model weights, environments, caches, temporary files, and draft report artifacts.
+The ZIP includes a short `README.txt`, a text file with the repository link and tool-use statement, frozen labels, bibliographic metadata, abstracts, fixed prompts, all six parsed outputs and request records, configuration, evaluation with provenance, the final report, tests, and reproducible source code. Markdown documents are packaged as `.txt` files. It excludes paper PDFs, full-paper text extractions, raw server-response bulk, Git metadata, model weights, environments, caches, temporary files, and draft report artifacts.
 
 ## Limitations
 

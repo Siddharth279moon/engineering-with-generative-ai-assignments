@@ -1,7 +1,7 @@
 {
   "assignment": "Assignment 1: Detecting Scientific Conflicts with Prompting",
   "run_id": "primary-20261207",
-  "created_at": "2026-12-07T17:34:53.242879+00:00",
+  "created_at": "2026-12-07T17:52:12.915558+00:00",
   "evaluation_provenance": "ai_assisted_reviewed",
   "root_in_zip": "assignment1",
   "excluded": [
@@ -17,8 +17,8 @@
   "files": [
     {
       "path": ".gitignore",
-      "sha256": "ae006cb321b1dc2c53a67c4fa41a933e48496d6a58e11d273d2695787214635d",
-      "bytes": 176
+      "sha256": "33e17f64a2eb89ab13f211994bee7dc9f72ffcbee862701af75db4ee438e3f1c",
+      "bytes": 193
     },
     {
       "path": "data/abstracts/das-pair1-a.txt",
@@ -76,7 +76,7 @@
       "bytes": 712
     },
     {
-      "path": "evaluation/primary-20261207-review.md",
+      "path": "evaluation/primary-20261207-review.txt",
       "sha256": "7310967ab8684c57be3d7535cb87df6278b2027fd91dd6324cc92017f48c488e",
       "bytes": 22711
     },
@@ -236,19 +236,14 @@
       "bytes": 574
     },
     {
-      "path": "README.md",
-      "sha256": "d528e810adaa9354d53e47bf667dc9ada62cf58bba4d336fcab41ebeecbc2770",
-      "bytes": 7159
+      "path": "README.txt",
+      "sha256": "90b76fa210573aeeaccb5251559b0d72caf78f77e9dea733f411294a28981780",
+      "bytes": 1178
     },
     {
-      "path": "report/report.md",
+      "path": "report/report.txt",
       "sha256": "ea23a9535741c9507a4e0eba707c67604d8d953a8e9643808215cc29637a2b2a",
       "bytes": 6063
-    },
-    {
-      "path": "REPOSITORY.txt",
-      "sha256": "f3e83679b176c46454d70662f3dd7f520b7b30ad0bf1f828c6a3b6318d2d4c48",
-      "bytes": 228
     },
     {
       "path": "requirements.txt",
@@ -272,8 +267,8 @@
     },
     {
       "path": "src/create_submission.py",
-      "sha256": "de4e4aa1281f46d1ab3870cfadb11759aa81633d17c73156cedc714672783afc",
-      "bytes": 4309
+      "sha256": "bf96da02a1c34e653b3ba231140edb11e1aa090679b1b084da3073b4304ef3cd",
+      "bytes": 4715
     },
     {
       "path": "src/evaluation.py",
@@ -327,8 +322,13 @@
     },
     {
       "path": "tests/test_project.py",
-      "sha256": "355ea3d5fff507f4922169f3cff57025a0ab7c72a27cb2bd1b304e44bc6da435",
-      "bytes": 8238
+      "sha256": "4ab233b24f0f7c0a22655ffd90744ff0fa4b643c80a8ef37b91cd87dee6f7653",
+      "bytes": 8565
+    },
+    {
+      "path": "TOOLS_AND_REPOSITORY.txt",
+      "sha256": "896f929fe3d98940def9790126b8a78acb876ecedae2b712fa2bb5bea1c445e4",
+      "bytes": 479
     }
   ]
 }

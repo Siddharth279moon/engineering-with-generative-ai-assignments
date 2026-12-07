@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def collect_files(run_id: str) -> list[Path]:
     fixed_files = [
         ROOT / ".gitignore",
-        ROOT / "README.md",
-        ROOT / "REPOSITORY.txt",
+        ROOT / "README.txt",
+        ROOT / "TOOLS_AND_REPOSITORY.txt",
         ROOT / "requirements.txt",
         ROOT / "data" / "papers.json",
         ROOT / "data" / "source_manifest.json",
@@ -47,8 +47,18 @@ def collect_files(run_id: str) -> list[Path]:
     return files
 
 
+def archive_path(path: Path) -> str:
+    relative_path = path.relative_to(ROOT)
+    if relative_path.suffix.lower() == ".md":
+        relative_path = relative_path.with_suffix(".txt")
+    return relative_path.as_posix()
+
+
 def create_submission(run_id: str, overwrite: bool = False) -> tuple[Path, Path]:
     files = collect_files(run_id)
+    archive_paths = [archive_path(path) for path in files]
+    if len(archive_paths) != len(set(archive_paths)):
+        raise ValueError("two source files have the same path in the submission archive")
     evaluation_provenance = read_json(
         ROOT / "evaluation" / f"{run_id}-provenance.json"
     ).get("assessment_type")
@@ -79,7 +89,7 @@ def create_submission(run_id: str, overwrite: bool = False) -> tuple[Path, Path]
         ],
         "files": [
             {
-                "path": path.relative_to(ROOT).as_posix(),
+                "path": archive_path(path),
                 "sha256": sha256_file(path),
                 "bytes": path.stat().st_size,
             }
@@ -91,7 +101,7 @@ def create_submission(run_id: str, overwrite: bool = False) -> tuple[Path, Path]
 
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path in files:
-            archive.write(path, f"assignment1/{path.relative_to(ROOT).as_posix()}")
+            archive.write(path, f"assignment1/{archive_path(path)}")
         archive.writestr("assignment1/SUBMISSION_MANIFEST.json", manifest_bytes)
     return zip_path, manifest_path
 

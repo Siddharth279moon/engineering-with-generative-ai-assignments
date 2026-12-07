@@ -33,7 +33,6 @@ def collect_files(run_id: str) -> list[Path]:
     pattern_files = []
     for pattern in (
         "data/abstracts/*",
-        "data/extracted/*.txt",
         "gold/reference/*.json",
         "prompts/*.txt",
         "src/*.py",
@@ -71,6 +70,7 @@ def create_submission(run_id: str, overwrite: bool = False) -> tuple[Path, Path]
         "excluded": [
             ".git metadata",
             "data/pdfs source documents",
+            "data/extracted full-paper text (available in the course repository)",
             "outputs/runs raw server responses",
             "Ollama model weights",
             "virtual environments and dependency caches",

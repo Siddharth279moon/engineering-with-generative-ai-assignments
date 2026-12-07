@@ -1,12 +1,13 @@
 {
   "assignment": "Assignment 1: Detecting Scientific Conflicts with Prompting",
   "run_id": "primary-20261207",
-  "created_at": "2026-12-07T17:28:20.680299+00:00",
+  "created_at": "2026-12-07T17:34:53.242879+00:00",
   "evaluation_provenance": "ai_assisted_reviewed",
   "root_in_zip": "assignment1",
   "excluded": [
     ".git metadata",
     "data/pdfs source documents",
+    "data/extracted full-paper text (available in the course repository)",
     "outputs/runs raw server responses",
     "Ollama model weights",
     "virtual environments and dependency caches",
@@ -53,36 +54,6 @@
       "path": "data/environment.json",
       "sha256": "4f9b461c7fe745fb9dbef877d6688f6eda1ca41b77e1d322cc914c74518a1d53",
       "bytes": 900
-    },
-    {
-      "path": "data/extracted/das-pair1-a.txt",
-      "sha256": "fc579ae0b74d920457049ef39a41bf03200ef359e4e8d40a96213d4ba68f1d63",
-      "bytes": 58711
-    },
-    {
-      "path": "data/extracted/das-pair1-b.txt",
-      "sha256": "86d90128c1187974e1f97c047b7f4531a8c40d0a4823db6c9fe3d9a4b3753ad5",
-      "bytes": 42233
-    },
-    {
-      "path": "data/extracted/das-pair2-a.txt",
-      "sha256": "86148e17800a69858a94e4aed247c61083df7a45d861ce060075563aec4bf96c",
-      "bytes": 95267
-    },
-    {
-      "path": "data/extracted/das-pair2-b.txt",
-      "sha256": "0e1cd9d045722335c563b04898c593f5f4c1aaa1675480c67c818aa71eab5fd1",
-      "bytes": 49500
-    },
-    {
-      "path": "data/extracted/das-pair3-a.txt",
-      "sha256": "2aecbc2d85492f2638473668bf0d1377c166b408db42efaeeeca8a57fb9d6bec",
-      "bytes": 48438
-    },
-    {
-      "path": "data/extracted/das-pair3-b.txt",
-      "sha256": "35023b4068db16a3b5316b952702e24272985de264db64a3b74775d73a854ebc",
-      "bytes": 46461
     },
     {
       "path": "data/papers.json",
@@ -301,8 +272,8 @@
     },
     {
       "path": "src/create_submission.py",
-      "sha256": "727bceba8478e2b701502636a8e33938d05fac430d22cfddbcbb8da5ed85d826",
-      "bytes": 4258
+      "sha256": "de4e4aa1281f46d1ab3870cfadb11759aa81633d17c73156cedc714672783afc",
+      "bytes": 4309
     },
     {
       "path": "src/evaluation.py",

@@ -6,7 +6,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from src.common import sha256_file, write_json
+from src.common import read_json, sha256_file, write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +21,6 @@ def collect_files(run_id: str) -> list[Path]:
         ROOT / "data" / "source_manifest.json",
         ROOT / "data" / "environment.json",
         ROOT / "gold" / "manifest.json",
-        ROOT / "gold" / "REVIEW_REQUIRED.md",
         ROOT / "evaluation" / f"{run_id}.csv",
         ROOT / "evaluation" / f"{run_id}-review.md",
         ROOT / "evaluation" / f"{run_id}-summary.json",
@@ -50,6 +49,11 @@ def collect_files(run_id: str) -> list[Path]:
 
 def create_submission(run_id: str, overwrite: bool = False) -> tuple[Path, Path]:
     files = collect_files(run_id)
+    evaluation_provenance = read_json(
+        ROOT / "evaluation" / f"{run_id}-provenance.json"
+    ).get("assessment_type")
+    if evaluation_provenance not in {"human", "ai_assisted_user_supplied"}:
+        raise ValueError("missing or unsupported evaluation provenance")
     output_dir = ROOT / "submission"
     output_dir.mkdir(parents=True, exist_ok=True)
     zip_path = output_dir / f"assignment1-{run_id}.zip"
@@ -61,7 +65,7 @@ def create_submission(run_id: str, overwrite: bool = False) -> tuple[Path, Path]
         "assignment": "Assignment 1: Detecting Scientific Conflicts with Prompting",
         "run_id": run_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
-        "evaluation_provenance": "ai_assisted_user_supplied",
+        "evaluation_provenance": evaluation_provenance,
         "root_in_zip": "assignment1",
         "excluded": [
             ".git metadata",

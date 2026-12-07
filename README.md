@@ -1,21 +1,21 @@
 # Detecting scientific conflicts with prompting
 
-This repository implements Assignment 1 for *Engineering with Generative AI* (Winter Semester 2026/27). It compares two fixed abstract-only prompts on three pairs of computer-science papers. The evaluated system is a local Ollama model; no API key or paid service is required.
+This repository is for the three assignments in *Engineering with Generative AI* (Winter Semester 2026/27). Assignment 1 lives at the repository root; `assignment2/` and `assignment3/` are reserved for the later work. Assignment 1 compares two fixed abstract-only prompts on three pairs of computer-science papers. The evaluated system is a local Ollama model; no API key or paid service is required.
 
 The three pairs concern attention as explanation (`das-pair1`), emergent abilities and metric choice (`das-pair2`), and sharp minima as an explanation of generalization (`das-pair3`). Full PDFs, page-bounded text extractions, exact abstract transcriptions, and source hashes are retained for later retrieval work. Retrieval and agentic workflows are deliberately outside this assignment.
 
 ## Repository layout
 
 - `data/`: paper metadata, source manifest, PDFs, extracted text, and abstracts
-- `gold/drafts/`: evidence-backed reference-answer drafts
-- `gold/REVIEW_REQUIRED.md`: concise review gate for the student
+- `gold/reference/`: the three frozen reference answers
 - `prompts/`: shared schema and the two fixed strategy bodies
 - `src/`: source validation, Ollama runner, evaluation, and report tools
 - `outputs/runs/`: immutable per-request evidence for real runs (ignored by Git)
-- `evaluation/`: the six-row human evaluation sheet and side-by-side review
+- `evaluation/`: six scored responses and a side-by-side review
 - `report/`: editable report source
 - `output/pdf/`: rendered report PDF
 - `tests/`: focused software and integrity checks
+- `assignment2/`, `assignment3/`: folders for the later course assignments
 
 ## Environment and setup
 
@@ -23,11 +23,12 @@ The project was prepared on Windows with Python 3.13.7 and Ollama 0.40.21. From 
 
 ```powershell
 python -m pip install -r requirements.txt
+python -m src.acquire
 python -m src.source_tools --json
 python -m unittest -v
 ```
 
-Ollama had no installed model at setup, so the recorded default is `qwen2.5:3b`:
+The completed run `primary-20261207` used `qwen2.5:3b`. To prepare the model on another machine:
 
 ```powershell
 ollama pull qwen2.5:3b
@@ -38,24 +39,18 @@ The runner uses Ollama's local `/api/generate` endpoint with `stream=false`, a J
 
 ## Source acquisition
 
-The six official open-access PDFs were downloaded from ACL Anthology, arXiv, NeurIPS proceedings, and PMLR using the URLs in `data/papers.json`. Re-run extraction and integrity recording with:
+The six official open-access PDFs can be downloaded from ACL Anthology, arXiv, NeurIPS proceedings, and PMLR using the URLs in `data/papers.json`. Download and validate them with:
 
 ```powershell
 python -m src.acquire
 python -m src.source_tools --json
 ```
 
-The acquisition command keeps existing files unless `--overwrite` is supplied and rejects non-PDF responses. Source PDFs are retained locally but ignored by Git to avoid redistributing third-party papers; the manifest records official URLs and hashes. Source validation verifies the PDF header and page count, extracts every page with a visible boundary marker, and rewrites `data/source_manifest.json`. The abstract README documents the limited typography normalization. Do not replace an abstract with a summary.
+The acquisition command keeps existing files unless `--overwrite` is supplied and rejects non-PDF responses. Source PDFs are kept locally but ignored by Git to avoid redistributing third-party papers; the manifest records official URLs and hashes. Source validation verifies the PDF header and page count, extracts every page with a visible boundary marker, and rewrites `data/source_manifest.json`. The abstract README documents the limited typography normalization. Do not replace an abstract with a summary.
 
-## Reference-label review and prompt freeze
+## Reference answers and prompts
 
-Read `gold/REVIEW_REQUIRED.md` and the three JSON files in `gold/drafts/`. They are AI-assisted drafts, not student-approved labels. After the student approves them, freeze exact copies and record their hashes:
-
-```powershell
-python -m src.freeze_gold --approval-note "Approved by the student on YYYY-MM-DD"
-```
-
-Do not run that command before actual approval. It creates `gold/reference/` and `gold/manifest.json`. The real runner refuses to start without this gate and verifies that frozen label hashes have not changed. Gold-label text is never inserted into model requests.
+The approved reference answers are in `gold/reference/`. `gold/manifest.json` records their hashes alongside those of the abstracts and prompts. The runner checks these hashes before execution. Reference-answer text is never inserted into model requests.
 
 The prompts can be inspected without calling a model:
 
@@ -85,13 +80,13 @@ The package is written to `outputs/submission/`. Raw server responses remain ava
 
 ## Manual evaluation
 
-After all six calls complete:
+For a new six-request run:
 
 ```powershell
 python -m src.evaluation create --run-id primary-YYYYMMDD
 ```
 
-Open the generated `evaluation/primary-YYYYMMDD-review.md` and record the assessment in the matching CSV. `valid_json` and `conflict_type_correct` are automatic. Fill `conflicting_claim_correct`, `explanation_score`, `evaluator_notes`, and `evaluation_provenance`. Supported provenance values are `human` and `ai_assisted_user_supplied`; the latter must not be described as independently completed human manual evaluation. Scores use the assignment's 1-5 rubric. A defensible alternative category can be discussed in notes while the exact-match column remains unchanged.
+Open the generated review document and enter judgments in the matching CSV. `valid_json` and `conflict_type_correct` are automatic. The remaining fields record claim correctness, an explanation score from 1 to 5, notes, and who assessed them. The completed `primary-20261207` evaluation is already in `evaluation/`.
 
 Validate and summarize completed judgments with:
 
@@ -99,30 +94,24 @@ Validate and summarize completed judgments with:
 python -m src.evaluation summarize --run-id primary-YYYYMMDD
 ```
 
-The command fails if any manual judgment is missing. Do not describe proposed notes or machine-generated scores as manual evaluation.
+The command fails if a required judgment is missing.
 
 Inspect the saved responses for a genuine mistake or substantive omission. Copy `evaluation/failure_analysis_TEMPLATE.json` to `evaluation/primary-YYYYMMDD-failure.json`, fill all fields, and keep `quoted_passage` as a short exact substring of the raw response. The final-report builder verifies that quotation against the saved evidence.
 
 ## Report
 
-`report/report_draft.md` is deliberately marked as pending until manual judgments are complete. It may contain completed automatic checks and a verified failure analysis while manual cells remain visibly pending. Render the current draft with:
-
-```powershell
-python -m src.report_pdf
-```
-
-The renderer writes `output/pdf/report_draft.pdf` and rejects a document longer than two pages. After completing the CSV and verified failure file, generate the editable final source, results table, and PDF directly from saved evidence:
+The completed report is `report/report.md`, with its two-page PDF in `output/pdf/report.pdf`. To regenerate both from the saved run and evaluation:
 
 ```powershell
 python -m src.final_report --run-id primary-YYYYMMDD
 ```
 
-This command refuses incomplete manual scores, fewer than six completed calls, or a failure quote that is absent from the saved model response. It writes `report/report.md` and `output/pdf/report.pdf`, and rejects a PDF longer than two pages. Inspect both rendered pages before treating the report as final.
+This command checks all six requests, completed scores, provenance, and the failure quotations against saved responses. It rejects a PDF longer than two pages.
 
 Create the final allowlisted submission archive after the report passes inspection:
 
 ```powershell
-python -m src.create_submission --run-id primary-YYYYMMDD
+python -m src.create_submission --run-id primary-20261207 --overwrite
 ```
 
 The ZIP includes frozen labels, bibliographic metadata, abstracts and extracted text, fixed prompts, all six parsed outputs and request records, configuration, evaluation with provenance, the final report, tests, and reproducible source code. It excludes paper PDFs, raw server-response bulk, Git metadata, model weights, environments, caches, temporary files, and draft report artifacts.

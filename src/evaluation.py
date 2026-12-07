@@ -93,11 +93,17 @@ def create_evaluation(run_id: str) -> tuple[Path, Path]:
         )
     provenances = sorted({row["evaluation_provenance"] for row in rows if row["evaluation_provenance"]})
     provenance_text = ", ".join(provenances) if provenances else "not yet recorded"
+    if provenances == ["human"]:
+        provenance_note = "The student recorded these judgments after personally reviewing the six responses."
+    elif provenances == ["ai_assisted_user_supplied"]:
+        provenance_note = "The AI-assisted values are not independently completed human evaluation."
+    else:
+        provenance_note = "The rows do not all use the same evaluation provenance."
     review_parts.extend([
         "",
         "Automatic category correctness is exact string matching against the frozen primary label. "
         f"Claim and explanation assessment provenance: `{provenance_text}`. "
-        "The AI-assisted values are not independently completed human evaluation.",
+        f"{provenance_note}",
         "",
     ])
     review_parts.extend(detail_parts)

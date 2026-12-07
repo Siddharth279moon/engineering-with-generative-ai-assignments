@@ -13,7 +13,7 @@ Rubric: 1 incorrect/unsupported; 2 broad topic but misstated; 3 broadly correct 
 | das-pair3 | direct | true | true | true | 2 |
 | das-pair3 | structured | true | true | true | 2 |
 
-Automatic category correctness is exact string matching against the frozen primary label. Claim and explanation assessment provenance: `ai_assisted_user_supplied`. The AI-assisted values are not independently completed human evaluation.
+Automatic category correctness is exact string matching against the frozen primary label. Claim and explanation assessment provenance: `human`. The student recorded these judgments after personally reviewing the six responses.
 
 ## das-pair1 — direct
 
@@ -59,8 +59,8 @@ Automatic validity: `True`; exact category match: `False`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 4
-- `evaluator_notes`: Identifies the disputed claim and acknowledges methodological and definitional differences, but omits model-specific caveats. The category is a defensible alternative to the frozen primary label.
-- `evaluation_provenance`: ai_assisted_user_supplied
+- `evaluator_notes`: It identifies the main disagreement and notices both the methodological and definitional issues. It misses some details about the individual models, but the category is still a reasonable alternative to the reference label.
+- `evaluation_provenance`: human
 
 ## das-pair1 — structured
 
@@ -106,8 +106,8 @@ Automatic validity: `True`; exact category match: `False`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 3
-- `evaluator_notes`: Identifies the dispute but confuses poor diagnostic performance of adversarial distributions with attention mechanisms generally. The category remains a defensible alternative.
-- `evaluation_provenance`: ai_assisted_user_supplied
+- `evaluator_notes`: It finds the main disagreement, but it treats poor diagnostic performance on adversarial attention distributions as a general problem with attention mechanisms. The category is still a reasonable alternative.
+- `evaluation_provenance`: human
 
 ## das-pair2 — direct
 
@@ -153,8 +153,8 @@ Automatic validity: `True`; exact category match: `True`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 3
-- `evaluator_notes`: Captures scaling versus metric choice but overstates the positions and omits important qualifications.
-- `evaluation_provenance`: ai_assisted_user_supplied
+- `evaluator_notes`: It identifies the disagreement about scaling and metric choice. However, it makes both papers sound more definite than they are and leaves out important qualifications.
+- `evaluation_provenance`: human
 
 ## das-pair2 — structured
 
@@ -200,8 +200,8 @@ Automatic validity: `True`; exact category match: `True`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 3
-- `evaluator_notes`: Identifies metric dependence but describes emergent abilities too categorically as artifacts, losing the limited scope of the challenge.
-- `evaluation_provenance`: ai_assisted_user_supplied
+- `evaluator_notes`: It correctly notices that the result depends on the metric, but it presents emergent abilities too broadly as artifacts. Paper B makes a more limited challenge.
+- `evaluation_provenance`: human
 
 ## das-pair3 — direct
 
@@ -247,8 +247,8 @@ Automatic validity: `True`; exact category match: `True`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 2
-- `evaluator_notes`: Names the disputed flatness hypothesis but incorrectly attributes support for it to Dinh et al., reversing their position.
-- `evaluation_provenance`: ai_assisted_user_supplied
+- `evaluator_notes`: It identifies the flatness claim being disputed, but it wrongly says that Dinh et al. support this claim. This reverses Paper B's actual conclusion.
+- `evaluation_provenance`: human
 
 ## das-pair3 — structured
 
@@ -294,5 +294,5 @@ Automatic validity: `True`; exact category match: `True`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 2
-- `evaluator_notes`: Identifies the broad causal claim under dispute but misrepresents Dinh et al. and presents compatible statements as opposing conclusions.
-- `evaluation_provenance`: ai_assisted_user_supplied
+- `evaluator_notes`: It finds the broad causal claim, but it misrepresents Dinh et al. It also treats some compatible statements as opposing conclusions.
+- `evaluation_provenance`: human

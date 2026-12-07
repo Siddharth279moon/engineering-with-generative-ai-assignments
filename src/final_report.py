@@ -61,14 +61,34 @@ def render_results_rows(rows: list[dict]) -> str:
 
 def build_final_report(run_id: str) -> tuple[Path, Path, int]:
     evaluation = summarize_evaluation(run_id)
-    if evaluation["evaluation_provenance"] != ["ai_assisted_user_supplied"]:
-        raise ValueError("this report requires explicit ai_assisted_user_supplied evaluation provenance")
+    if len(evaluation["evaluation_provenance"]) != 1:
+        raise ValueError("all evaluation rows must use the same provenance")
+    assessment_type = evaluation["evaluation_provenance"][0]
     provenance_path = ROOT / "evaluation" / f"{run_id}-provenance.json"
     if not provenance_path.exists():
         raise ValueError(f"missing evaluation provenance record: {provenance_path}")
     provenance = read_json(provenance_path)
-    if provenance.get("assessment_type") != "ai_assisted_user_supplied":
+    if provenance.get("assessment_type") != assessment_type:
         raise ValueError("evaluation provenance record does not match the CSV")
+    if assessment_type == "human":
+        score_description = "manual"
+        disclosure = (
+            "ChatGPT helped identify the paper pairs and plan the experiment; Codex assisted with "
+            "implementation, evidence checks, note wording, and report drafting; "
+            f"{read_json(ROOT / 'outputs' / 'runs' / run_id / 'run_config.json')['model']} was the evaluated local model; "
+            "the student reviewed the six responses and accepted the recorded scores."
+        )
+    elif assessment_type == "ai_assisted_user_supplied":
+        score_description = "AI-assisted"
+        disclosure = (
+            "ChatGPT assisted candidate-pair identification and experimental planning; Codex assisted "
+            "implementation, evidence checking, and report drafting; "
+            f"{read_json(ROOT / 'outputs' / 'runs' / run_id / 'run_config.json')['model']} was the evaluated local model; "
+            "the student approved the frozen references, while the output scores and notes are AI-assisted "
+            "user-supplied assessments verified against saved responses, not independently completed human manual evaluation."
+        )
+    else:
+        raise ValueError(f"unsupported evaluation provenance: {assessment_type}")
     run_dir = ROOT / "outputs" / "runs" / run_id
     run_summary = read_json(run_dir / "summary.json")
     run_config = read_json(run_dir / "run_config.json")
@@ -117,7 +137,7 @@ The evaluated system was {model_description} through {ollama_description}. It re
 
 {table}
 
-All six responses identified the disputed proposition under the assessment definition, but this does not mean they explained both papers correctly. The direct strategy produced {direct['valid_json']}/3 valid objects, {direct['exact_category_matches']}/3 exact category matches, and a mean AI-assisted explanation score of {direct['mean_explanation_score']}; the structured strategy produced {structured['valid_json']}/3, {structured['exact_category_matches']}/3, and {structured['mean_explanation_score']}. The two attention responses used `methodological_disagreement` instead of the frozen `definition_scope_mismatch`; the assessment treats this as defensible category ambiguity, not automatically as scientific error. With only three purposively selected pairs, these descriptive differences do not establish general superiority for either prompt.
+All six responses identified the disputed proposition under the assessment definition, but this does not mean they explained both papers correctly. The direct strategy produced {direct['valid_json']}/3 valid objects, {direct['exact_category_matches']}/3 exact category matches, and a mean {score_description} explanation score of {direct['mean_explanation_score']}; the structured strategy produced {structured['valid_json']}/3, {structured['exact_category_matches']}/3, and {structured['mean_explanation_score']}. The two attention responses used `methodological_disagreement` instead of the frozen `definition_scope_mismatch`; the assessment treats this as defensible category ambiguity, not automatically as scientific error. With only three purposively selected pairs, these descriptive differences do not establish general superiority for either prompt.
 
 Both sharp-minima responses misattribute Paper B's position. The structured response states, "{failure['quoted_passage']}" The direct response similarly says, "{failure['related_quoted_passage']}." {failure['analysis']} {failure['reference_contrast']} {failure['possible_cause']}
 
@@ -127,7 +147,7 @@ The abstracts identify each broad disagreement, but full text supplies qualifica
 
 The dataset is small and purposively selected, and all three pairs emphasize methodology or interpretation, which limits category diversity. Exact category matching can penalize a defensible alternative label. The papers are well known and may have appeared in model training data; restricting prompts to abstracts does not prove that the model relied only on them. Assignment 2 could add passage retrieval to supply full-text evidence, but no retrieval system was implemented here.
 
-Tool and evaluation disclosure: ChatGPT assisted candidate-pair identification and experimental planning; Codex assisted implementation, evidence checking, and report drafting; {run_config['model']} was the evaluated local model; the student approved the frozen references, while the output scores and notes are AI-assisted user-supplied assessments verified against saved responses, not independently completed human manual evaluation.
+Tool and evaluation disclosure: {disclosure}
 """
 
     source_path = ROOT / "report" / "report.md"

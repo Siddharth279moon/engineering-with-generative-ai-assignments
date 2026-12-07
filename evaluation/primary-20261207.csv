@@ -1,7 +1,7 @@
 pair_id,strategy,valid_json,conflict_type_correct,conflicting_claim_correct,explanation_score,evaluator_notes,evaluation_provenance
-das-pair1,direct,true,false,true,4,"Identifies the disputed claim and acknowledges methodological and definitional differences, but omits model-specific caveats. The category is a defensible alternative to the frozen primary label.",ai_assisted_user_supplied
-das-pair1,structured,true,false,true,3,Identifies the dispute but confuses poor diagnostic performance of adversarial distributions with attention mechanisms generally. The category remains a defensible alternative.,ai_assisted_user_supplied
-das-pair2,direct,true,true,true,3,Captures scaling versus metric choice but overstates the positions and omits important qualifications.,ai_assisted_user_supplied
-das-pair2,structured,true,true,true,3,"Identifies metric dependence but describes emergent abilities too categorically as artifacts, losing the limited scope of the challenge.",ai_assisted_user_supplied
-das-pair3,direct,true,true,true,2,"Names the disputed flatness hypothesis but incorrectly attributes support for it to Dinh et al., reversing their position.",ai_assisted_user_supplied
-das-pair3,structured,true,true,true,2,Identifies the broad causal claim under dispute but misrepresents Dinh et al. and presents compatible statements as opposing conclusions.,ai_assisted_user_supplied
+das-pair1,direct,true,false,true,4,"It identifies the main disagreement and notices both the methodological and definitional issues. It misses some details about the individual models, but the category is still a reasonable alternative to the reference label.",human
+das-pair1,structured,true,false,true,3,"It finds the main disagreement, but it treats poor diagnostic performance on adversarial attention distributions as a general problem with attention mechanisms. The category is still a reasonable alternative.",human
+das-pair2,direct,true,true,true,3,"It identifies the disagreement about scaling and metric choice. However, it makes both papers sound more definite than they are and leaves out important qualifications.",human
+das-pair2,structured,true,true,true,3,"It correctly notices that the result depends on the metric, but it presents emergent abilities too broadly as artifacts. Paper B makes a more limited challenge.",human
+das-pair3,direct,true,true,true,2,"It identifies the flatness claim being disputed, but it wrongly says that Dinh et al. support this claim. This reverses Paper B's actual conclusion.",human
+das-pair3,structured,true,true,true,2,"It finds the broad causal claim, but it misrepresents Dinh et al. It also treats some compatible statements as opposing conclusions.",human

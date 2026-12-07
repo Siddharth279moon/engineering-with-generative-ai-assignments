@@ -1,8 +1,8 @@
 {
   "assignment": "Assignment 1: Detecting Scientific Conflicts with Prompting",
   "run_id": "primary-20261207",
-  "created_at": "2026-12-07T14:30:57.754101+00:00",
-  "evaluation_provenance": "human",
+  "created_at": "2026-12-07T14:40:46.258487+00:00",
+  "evaluation_provenance": "ai_assisted_reviewed",
   "root_in_zip": "assignment1",
   "excluded": [
     ".git metadata",
@@ -48,11 +48,6 @@
       "path": "data/abstracts/das-pair3-b.txt",
       "sha256": "c01393a237b47ce976307e264d72a38c1b7dbbd15ffaa922a6f23e5b67377bc5",
       "bytes": 1046
-    },
-    {
-      "path": "data/abstracts/README.md",
-      "sha256": "d582ef54e4ce1401ac9b3a79e3e144a85efef360ae9f13477d325bf441df4608",
-      "bytes": 491
     },
     {
       "path": "data/environment.json",
@@ -106,23 +101,23 @@
     },
     {
       "path": "evaluation/primary-20261207-provenance.json",
-      "sha256": "2d25b6beb75afa0899ac695d6c437974859e9a72e642ab50f76927213c64da15",
-      "bytes": 693
+      "sha256": "7be1e2f493ad3047c23ace0254a5ebc085b241ada6aa5ce0ad621ac859bfe95d",
+      "bytes": 712
     },
     {
       "path": "evaluation/primary-20261207-review.md",
-      "sha256": "73d2bde9c6acc6b6e110e6ee2958cd17785cfd3f56ef3040a4fd3c30a41b3cb5",
-      "bytes": 22801
+      "sha256": "6dc61c25254921510d9329203f18d7501a1e3bcc30d65b219498ede44351accd",
+      "bytes": 22882
     },
     {
       "path": "evaluation/primary-20261207-summary.json",
-      "sha256": "b8d8212e407c8b84798e3aae6afcc10a7332289d8ff99084dda47c4fe7953096",
-      "bytes": 3150
+      "sha256": "4dcb8592acfbdf8995ef5378fb63aa297669bfc4ba7f3c0c46de54e18f180ad8",
+      "bytes": 3255
     },
     {
       "path": "evaluation/primary-20261207.csv",
-      "sha256": "8d25fcb2ebe691a6e1b063e33dffa6d075e241d5d9db0002aa130f442029bd31",
-      "bytes": 1450
+      "sha256": "24c42da50925cdbf70d6808bfa7868a52453e084e55459740b65cf6e79e7f385",
+      "bytes": 1540
     },
     {
       "path": "gold/manifest.json",
@@ -146,8 +141,8 @@
     },
     {
       "path": "output/pdf/report.pdf",
-      "sha256": "bc5d9b9454cd932e8c5b7bf519da676abb17bedd9f83012f172662207fc9b0f6",
-      "bytes": 7232
+      "sha256": "63bfeaa55d21bcc034b4e81f821412b37afaf2812c35718b32670bf8ac0c25e8",
+      "bytes": 7240
     },
     {
       "path": "outputs/submission/primary-20261207/metadata/das-pair1--direct.json",
@@ -276,8 +271,8 @@
     },
     {
       "path": "report/report.md",
-      "sha256": "0ad17ea8fedaf350ab5fa28d42b6e4368d2a2d293691d9d41befac3a09c2fe19",
-      "bytes": 6439
+      "sha256": "229a013e3998ad23403845a29b87977efd9b46d11cde85d6c81ecacf49cc9455",
+      "bytes": 6435
     },
     {
       "path": "REPOSITORY.txt",
@@ -306,13 +301,13 @@
     },
     {
       "path": "src/create_submission.py",
-      "sha256": "56bd6354360861c37c628165b64e759edc4ceaa54404a37196962227b2a11317",
-      "bytes": 4234
+      "sha256": "727bceba8478e2b701502636a8e33938d05fac430d22cfddbcbb8da5ed85d826",
+      "bytes": 4258
     },
     {
       "path": "src/evaluation.py",
-      "sha256": "d7e24c142b45657be9a460863623de61baa0908fe4494128ffb88359427331c6",
-      "bytes": 8397
+      "sha256": "554e2f925baca7da23a94e0b8abbfc9568afaf866b49eb2ec2085d98ae6ca088",
+      "bytes": 8547
     },
     {
       "path": "src/experiment.py",
@@ -321,8 +316,8 @@
     },
     {
       "path": "src/final_report.py",
-      "sha256": "068e7ae4b180a6867a8e06eb523a0e4cbecef2b4f455c91e144e1e8fb95d8fc8",
-      "bytes": 10826
+      "sha256": "f6a466fafc2acfeba9018a7783024b34c3ceb098ccbd27afb97cd5bd7ab2e6bc",
+      "bytes": 11172
     },
     {
       "path": "src/freeze_gold.py",
@@ -361,8 +356,8 @@
     },
     {
       "path": "tests/test_project.py",
-      "sha256": "d0117b3e84ae8f18be98f6e9caaf8f28ec4488ba7a6b1b1995de7d7b3f16e9c8",
-      "bytes": 8143
+      "sha256": "5bdb1b49aacefd6b571014e92837dd6c74707a30ec6aaedff44b15e85e5936f3",
+      "bytes": 8169
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "run_id": "primary-20261207",
-  "assessment_type": "human",
+  "assessment_type": "ai_assisted_reviewed",
   "recorded_at": "2026-12-07",
-  "description": "The student personally reviewed all six saved responses against the frozen references and approved the recorded claim-correctness judgments and explanation scores. Codex assisted with concise wording of the evaluator notes, as disclosed in the report.",
+  "description": "The six claim-correctness judgments, scores, and notes began as AI-assisted suggestions. They were subsequently reviewed and accepted without changes to the judgments or scores. Codex assisted with concise wording of the notes, as disclosed in the report.",
   "claim_correctness_definition": "Whether the response identifies the disputed proposition, not whether it explains both papers correctly.",
   "automatic_fields": [
     "valid_json",

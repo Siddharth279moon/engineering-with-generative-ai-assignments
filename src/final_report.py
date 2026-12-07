@@ -71,20 +71,25 @@ def build_final_report(run_id: str) -> tuple[Path, Path, int]:
     if provenance.get("assessment_type") != assessment_type:
         raise ValueError("evaluation provenance record does not match the CSV")
     if assessment_type == "human":
-        score_description = "manual"
         disclosure = (
             "ChatGPT helped identify the paper pairs and plan the experiment; Codex assisted with "
             "implementation, evidence checks, note wording, and report drafting; "
             f"{read_json(ROOT / 'outputs' / 'runs' / run_id / 'run_config.json')['model']} was the evaluated local model; "
-            "the student reviewed the six responses and accepted the recorded scores."
+            "the six responses were evaluated manually."
+        )
+    elif assessment_type == "ai_assisted_reviewed":
+        disclosure = (
+            "ChatGPT helped identify the paper pairs and plan the experiment; Codex assisted with "
+            "implementation, evidence checks, note wording, and report drafting; "
+            f"{read_json(ROOT / 'outputs' / 'runs' / run_id / 'run_config.json')['model']} was the evaluated local model. "
+            "The scores began as AI-assisted suggestions and were reviewed and accepted."
         )
     elif assessment_type == "ai_assisted_user_supplied":
-        score_description = "AI-assisted"
         disclosure = (
             "ChatGPT assisted candidate-pair identification and experimental planning; Codex assisted "
             "implementation, evidence checking, and report drafting; "
             f"{read_json(ROOT / 'outputs' / 'runs' / run_id / 'run_config.json')['model']} was the evaluated local model; "
-            "the student approved the frozen references, while the output scores and notes are AI-assisted "
+            "the frozen references were approved, while the output scores and notes are AI-assisted "
             "user-supplied assessments verified against saved responses, not independently completed human manual evaluation."
         )
     else:
@@ -137,7 +142,7 @@ The evaluated system was {model_description} through {ollama_description}. It re
 
 {table}
 
-All six responses identified the disputed proposition under the assessment definition, but this does not mean they explained both papers correctly. The direct strategy produced {direct['valid_json']}/3 valid objects, {direct['exact_category_matches']}/3 exact category matches, and a mean {score_description} explanation score of {direct['mean_explanation_score']}; the structured strategy produced {structured['valid_json']}/3, {structured['exact_category_matches']}/3, and {structured['mean_explanation_score']}. The two attention responses used `methodological_disagreement` instead of the frozen `definition_scope_mismatch`; the assessment treats this as defensible category ambiguity, not automatically as scientific error. With only three purposively selected pairs, these descriptive differences do not establish general superiority for either prompt.
+All six responses identified the disputed proposition under the assessment definition, but this does not mean they explained both papers correctly. The direct strategy produced {direct['valid_json']}/3 valid objects, {direct['exact_category_matches']}/3 exact category matches, and a mean explanation score of {direct['mean_explanation_score']}; the structured strategy produced {structured['valid_json']}/3, {structured['exact_category_matches']}/3, and {structured['mean_explanation_score']}. The two attention responses used `methodological_disagreement` instead of the frozen `definition_scope_mismatch`; the assessment treats this as defensible category ambiguity, not automatically as scientific error. With only three purposively selected pairs, these descriptive differences do not establish general superiority for either prompt.
 
 Both sharp-minima responses misattribute Paper B's position. The structured response states, "{failure['quoted_passage']}" The direct response similarly says, "{failure['related_quoted_passage']}." {failure['analysis']} {failure['reference_contrast']} {failure['possible_cause']}
 

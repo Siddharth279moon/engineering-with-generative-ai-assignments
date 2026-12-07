@@ -94,7 +94,9 @@ def create_evaluation(run_id: str) -> tuple[Path, Path]:
     provenances = sorted({row["evaluation_provenance"] for row in rows if row["evaluation_provenance"]})
     provenance_text = ", ".join(provenances) if provenances else "not yet recorded"
     if provenances == ["human"]:
-        provenance_note = "The student recorded these judgments after personally reviewing the six responses."
+        provenance_note = "These judgments were recorded after manual review of the six responses."
+    elif provenances == ["ai_assisted_reviewed"]:
+        provenance_note = "The suggested scores and notes were reviewed and accepted."
     elif provenances == ["ai_assisted_user_supplied"]:
         provenance_note = "The AI-assisted values are not independently completed human evaluation."
     else:
@@ -156,7 +158,7 @@ def validate_manual_rows(rows: list[dict]) -> None:
                 raise ValueError
         except ValueError:
             missing.append(f"{row['pair_id']}/{row['strategy']}: explanation_score")
-        if row.get("evaluation_provenance") not in {"human", "ai_assisted_user_supplied"}:
+        if row.get("evaluation_provenance") not in {"human", "ai_assisted_user_supplied", "ai_assisted_reviewed"}:
             missing.append(f"{row['pair_id']}/{row['strategy']}: evaluation_provenance")
     if missing:
         raise ValueError("evaluation incomplete: " + "; ".join(missing))

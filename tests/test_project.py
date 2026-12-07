@@ -122,7 +122,7 @@ class EvaluationAndReportTests(unittest.TestCase):
         self.assertEqual(6, len(rows))
         self.assertTrue(all(row["conflicting_claim_correct"] == "true" for row in rows))
         self.assertEqual(["4", "3", "3", "3", "2", "2"], [row["explanation_score"] for row in rows])
-        self.assertTrue(all(row["evaluation_provenance"] == "human" for row in rows))
+        self.assertTrue(all(row["evaluation_provenance"] == "ai_assisted_reviewed" for row in rows))
 
     def test_failure_quotes_match_both_saved_responses(self) -> None:
         raw_dir = ROOT / "outputs" / "runs" / "primary-20261207"
@@ -135,7 +135,7 @@ class EvaluationAndReportTests(unittest.TestCase):
         pdf_path = ROOT / "output" / "pdf" / "report.pdf"
         self.assertEqual(2, len(PdfReader(pdf_path).pages))
         source = (ROOT / "report" / "report.md").read_text(encoding="utf-8")
-        self.assertIn("reviewed the six responses and accepted the recorded scores", source)
+        self.assertIn("scores began as AI-assisted suggestions and were reviewed and accepted", source)
         self.assertIn("note wording", source)
         self.assertIn("Both sharp-minima responses", source)
         self.assertNotIn("generally better", source)

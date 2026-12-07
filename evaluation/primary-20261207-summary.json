@@ -1,7 +1,7 @@
 {
   "run_id": "primary-20261207",
   "evaluation_provenance": [
-    "human"
+    "ai_assisted_reviewed"
   ],
   "rows": [
     {
@@ -12,7 +12,7 @@
       "conflicting_claim_correct": "true",
       "explanation_score": "4",
       "evaluator_notes": "It identifies the main disagreement and notices both the methodological and definitional issues. It misses some details about the individual models, but the category is still a reasonable alternative to the reference label.",
-      "evaluation_provenance": "human"
+      "evaluation_provenance": "ai_assisted_reviewed"
     },
     {
       "pair_id": "das-pair1",
@@ -22,7 +22,7 @@
       "conflicting_claim_correct": "true",
       "explanation_score": "3",
       "evaluator_notes": "It finds the main disagreement, but it treats poor diagnostic performance on adversarial attention distributions as a general problem with attention mechanisms. The category is still a reasonable alternative.",
-      "evaluation_provenance": "human"
+      "evaluation_provenance": "ai_assisted_reviewed"
     },
     {
       "pair_id": "das-pair2",
@@ -32,7 +32,7 @@
       "conflicting_claim_correct": "true",
       "explanation_score": "3",
       "evaluator_notes": "It identifies the disagreement about scaling and metric choice. However, it makes both papers sound more definite than they are and leaves out important qualifications.",
-      "evaluation_provenance": "human"
+      "evaluation_provenance": "ai_assisted_reviewed"
     },
     {
       "pair_id": "das-pair2",
@@ -42,7 +42,7 @@
       "conflicting_claim_correct": "true",
       "explanation_score": "3",
       "evaluator_notes": "It correctly notices that the result depends on the metric, but it presents emergent abilities too broadly as artifacts. Paper B makes a more limited challenge.",
-      "evaluation_provenance": "human"
+      "evaluation_provenance": "ai_assisted_reviewed"
     },
     {
       "pair_id": "das-pair3",
@@ -52,7 +52,7 @@
       "conflicting_claim_correct": "true",
       "explanation_score": "2",
       "evaluator_notes": "It identifies the flatness claim being disputed, but it wrongly says that Dinh et al. support this claim. This reverses Paper B's actual conclusion.",
-      "evaluation_provenance": "human"
+      "evaluation_provenance": "ai_assisted_reviewed"
     },
     {
       "pair_id": "das-pair3",
@@ -62,7 +62,7 @@
       "conflicting_claim_correct": "true",
       "explanation_score": "2",
       "evaluator_notes": "It finds the broad causal claim, but it misrepresents Dinh et al. It also treats some compatible statements as opposing conclusions.",
-      "evaluation_provenance": "human"
+      "evaluation_provenance": "ai_assisted_reviewed"
     }
   ],
   "by_strategy": {

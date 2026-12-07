@@ -53,7 +53,7 @@ def create_submission(run_id: str, overwrite: bool = False) -> tuple[Path, Path]
     evaluation_provenance = read_json(
         ROOT / "evaluation" / f"{run_id}-provenance.json"
     ).get("assessment_type")
-    if evaluation_provenance not in {"human", "ai_assisted_user_supplied"}:
+    if evaluation_provenance not in {"human", "ai_assisted_user_supplied", "ai_assisted_reviewed"}:
         raise ValueError("missing or unsupported evaluation provenance")
     output_dir = ROOT / "submission"
     output_dir.mkdir(parents=True, exist_ok=True)

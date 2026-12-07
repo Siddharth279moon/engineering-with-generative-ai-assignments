@@ -1,6 +1,6 @@
 # Reference-label review — completed
 
-Status: **Approved by the student and frozen on 7 December 2026.** Before freezing, the student replaced the `das-pair2` conflicting claim and the first sentence of its explanation. The exact approved files and hashes are recorded in `gold/manifest.json`.
+Status: **Approved and frozen on 7 December 2026.** Before freezing, the `das-pair2` conflicting claim and the first sentence of its explanation were revised. The exact approved files and hashes are recorded in `gold/manifest.json`.
 
 The source PDFs and extracted full text are in `data/`. The review below records the interpretations presented before approval. Approval of these labels is separate from later manual evaluation of model outputs.
 

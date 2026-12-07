@@ -13,7 +13,7 @@ Rubric: 1 incorrect/unsupported; 2 broad topic but misstated; 3 broadly correct 
 | das-pair3 | direct | true | true | true | 2 |
 | das-pair3 | structured | true | true | true | 2 |
 
-Automatic category correctness is exact string matching against the frozen primary label. Claim and explanation assessment provenance: `human`. The student recorded these judgments after personally reviewing the six responses.
+Automatic category correctness is exact string matching against the frozen primary label. Claim and explanation assessment provenance: `ai_assisted_reviewed`. The suggested scores and notes were reviewed and accepted.
 
 ## das-pair1 — direct
 
@@ -60,7 +60,7 @@ Automatic validity: `True`; exact category match: `False`
 - `conflicting_claim_correct`: true
 - `explanation_score`: 4
 - `evaluator_notes`: It identifies the main disagreement and notices both the methodological and definitional issues. It misses some details about the individual models, but the category is still a reasonable alternative to the reference label.
-- `evaluation_provenance`: human
+- `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair1 — structured
 
@@ -107,7 +107,7 @@ Automatic validity: `True`; exact category match: `False`
 - `conflicting_claim_correct`: true
 - `explanation_score`: 3
 - `evaluator_notes`: It finds the main disagreement, but it treats poor diagnostic performance on adversarial attention distributions as a general problem with attention mechanisms. The category is still a reasonable alternative.
-- `evaluation_provenance`: human
+- `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair2 — direct
 
@@ -154,7 +154,7 @@ Automatic validity: `True`; exact category match: `True`
 - `conflicting_claim_correct`: true
 - `explanation_score`: 3
 - `evaluator_notes`: It identifies the disagreement about scaling and metric choice. However, it makes both papers sound more definite than they are and leaves out important qualifications.
-- `evaluation_provenance`: human
+- `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair2 — structured
 
@@ -201,7 +201,7 @@ Automatic validity: `True`; exact category match: `True`
 - `conflicting_claim_correct`: true
 - `explanation_score`: 3
 - `evaluator_notes`: It correctly notices that the result depends on the metric, but it presents emergent abilities too broadly as artifacts. Paper B makes a more limited challenge.
-- `evaluation_provenance`: human
+- `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair3 — direct
 
@@ -248,7 +248,7 @@ Automatic validity: `True`; exact category match: `True`
 - `conflicting_claim_correct`: true
 - `explanation_score`: 2
 - `evaluator_notes`: It identifies the flatness claim being disputed, but it wrongly says that Dinh et al. support this claim. This reverses Paper B's actual conclusion.
-- `evaluation_provenance`: human
+- `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair3 — structured
 
@@ -295,4 +295,4 @@ Automatic validity: `True`; exact category match: `True`
 - `conflicting_claim_correct`: true
 - `explanation_score`: 2
 - `evaluator_notes`: It finds the broad causal claim, but it misrepresents Dinh et al. It also treats some compatible statements as opposing conclusions.
-- `evaluation_provenance`: human
+- `evaluation_provenance`: ai_assisted_reviewed

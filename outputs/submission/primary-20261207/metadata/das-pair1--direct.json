@@ -1,0 +1,15 @@
+{
+  "request_id": "das-pair1--direct",
+  "pair_id": "das-pair1",
+  "strategy": "direct",
+  "started_at": "2026-12-07T06:42:20.513499+00:00",
+  "finished_at": "2026-12-07T06:43:31.635159+00:00",
+  "duration_seconds": 71.12,
+  "transport_retries": 0,
+  "completed": true,
+  "valid_json": true,
+  "validation_errors": [],
+  "done_reason": "stop",
+  "prompt_eval_count": 585,
+  "eval_count": 113
+}

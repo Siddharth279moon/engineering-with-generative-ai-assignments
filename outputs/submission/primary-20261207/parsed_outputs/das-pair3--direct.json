@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "The flatness of minima of the loss function found by stochastic gradient based methods results in good generalization.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A suggests that the generalization gap in the large-batch regime is due to large-batch methods converging to sharp minima, which lead to poorer generalization. In contrast, Paper B argues that the flatness of minima found by stochastic gradient-based methods is what leads to good generalization, and it presents evidence that even sharper minima can be achieved by reparametrizing the function. This disagreement centers around the role of minima flatness in determining generalization performance."
+}

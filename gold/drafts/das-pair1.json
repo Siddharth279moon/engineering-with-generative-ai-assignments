@@ -1,0 +1,22 @@
+{
+  "pair_id": "das-pair1",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Attention is not Explanation",
+    "authors": "Sarthak Jain; Byron C. Wallace",
+    "year": 2019,
+    "doi_or_url": "https://aclanthology.org/N19-1357/"
+  },
+  "paper_b": {
+    "title": "Attention is not not Explanation",
+    "authors": "Sarah Wiegreffe; Yuval Pinter",
+    "year": 2019,
+    "doi_or_url": "https://aclanthology.org/D19-1002/"
+  },
+  "conflicting_claim": "Whether attention weights in the studied RNN-based NLP models can provide explanations of predictions, and which definition and experimental tests are sufficient to support or reject that use.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Jain and Wallace, Section 1 (PDF pp. 1–2), report weak and inconsistent correlations with feature-importance measures and show that distinct attention distributions can yield effectively equivalent predictions. Sections 4.1–4.2 (PDF pp. 4–8) provide the correlation and counterfactual experiments. Section 6 (PDF pp. 8–9) states that these findings make standard attention weights unreliable as explanations while noting that plausible adversarial weights may be unlikely under the trained attention module.",
+  "evidence_b": "Wiegreffe and Pinter, Section 2.1 (PDF pp. 3–4), argue that per-instance counterfactual weights detached from the trained model are not equally plausible model explanations. Sections 3–4 (PDF pp. 4–7), including Tables 2–4 and Figure 3, add uniform, seed-variance, diagnostic-MLP, and model-consistent adversarial tests. Section 6 (PDF p. 9) concludes that the answer depends on whether explanation means a plausible rationale, a faithful account, or both, while confirming that adversarial distributions exist for some LSTM classification tasks.",
+  "explanation": "Paper A tests attention as a faithful feature-importance explanation and finds that standard attention weights often fail correlation and counterfactual criteria. Paper B does not establish that attention is always explanatory; it disputes the exclusivity assumption, the treatment of detached per-instance distributions, and the absence of model-aware baselines. The primary conflict is therefore about the definition and scope of explanation, expressed through different evaluation designs, rather than a simple pair of universally contradictory results."
+}
+

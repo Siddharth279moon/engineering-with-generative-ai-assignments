@@ -1,0 +1,22 @@
+{
+  "pair_id": "das-pair2",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Emergent Abilities of Large Language Models",
+    "authors": "Jason Wei; Yi Tay; Rishi Bommasani; Colin Raffel; Barret Zoph; Sebastian Borgeaud; Dani Yogatama; Maarten Bosma; Denny Zhou; Donald Metzler; Ed H. Chi; Tatsunori Hashimoto; Oriol Vinyals; Percy Liang; Jeff Dean; William Fedus",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2206.07682"
+  },
+  "paper_b": {
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "authors": "Rylan Schaeffer; Brando Miranda; Sanmi Koyejo",
+    "year": 2023,
+    "doi_or_url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/adc98a266f45005c403b8311ca7e8bd7-Abstract-Conference.html"
+  },
+  "conflicting_claim": "Whether abrupt gains in measured task performance reflect abilities emerging with model scale, or can instead arise from evaluation metrics and measurement resolution.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Wei et al., Section 2 (PDF pp. 2–3), define an emergent ability as absent in smaller models but present in larger ones and describe near-random performance before a threshold. Section 5.1 (PDF p. 7) acknowledges that exact-match and final-answer metrics can mask incremental progress, but argues that this is incomplete because emergence is also observed on classification tasks; Section 6 (PDF p. 11) treats the reported abilities as outcomes of scaling whose mechanisms remain open.",
+  "evidence_b": "Schaeffer et al., Section 2 (PDF pp. 3–4), shows mathematically how nonlinear or discontinuous metrics and limited resolution can turn smooth performance changes into apparent jumps. Sections 3–5 (PDF pp. 4–9) test metric-dependent predictions on arithmetic tasks, BIG-Bench, and induced vision examples. Sections 6 and 8 (PDF pp. 9–10) limit the claim to some previously reported cases and explicitly state that the paper does not show that LLMs cannot display genuine emergent abilities.",
+  "explanation": "Paper A identifies emergent abilities from downstream performance curves that show little improvement at smaller scales followed by substantial gains at larger scales, while acknowledging that evaluation metrics can conceal gradual progress. Paper B makes metric choice the central alternative explanation and tests whether continuous or graded metrics remove apparent discontinuities for fixed outputs. This is a methodological disagreement about what the plotted measurements establish, not proof that every possible kind of emergence is impossible."
+}
+

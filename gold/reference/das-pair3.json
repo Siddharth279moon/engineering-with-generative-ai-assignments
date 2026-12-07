@@ -1,0 +1,22 @@
+{
+  "pair_id": "das-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima",
+    "authors": "Nitish Shirish Keskar; Dheevatsa Mudigere; Jorge Nocedal; Mikhail Smelyanskiy; Ping Tak Peter Tang",
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1609.04836"
+  },
+  "paper_b": {
+    "title": "Sharp Minima Can Generalize For Deep Nets",
+    "authors": "Laurent Dinh; Razvan Pascanu; Samy Bengio; Yoshua Bengio",
+    "year": 2017,
+    "doi_or_url": "https://proceedings.mlr.press/v70/dinh17b.html"
+  },
+  "conflicting_claim": "Whether parameter-space sharpness is a reliable explanation for the poorer generalization observed in large-batch training, given that the measured sharpness can change under function-preserving parameter transformations.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Keskar et al., Section 2.1 (PDF p. 3), attribute the observed large-batch generalization gap to convergence to sharp minimizers. Section 2.2 and Table 2 (PDF pp. 3–4) report lower test accuracy for large-batch training across six networks, and later parametric plots and sharpness measurements support the association. Section 4 (PDF p. 9) describes the causal account as a view supported by numerical evidence and identifies unanswered theoretical questions.",
+  "evidence_b": "Dinh et al., Section 4.3 (PDF p. 6), constructs observationally equivalent rectifier-network parameters with the same generalization but high full-space epsilon-sharpness, while noting that the same issue was not shown for Keskar et al.'s random-subspace measure. Section 5 and Figure 5 (PDF pp. 6–7) show that reparameterization can change loss-surface geometry without changing the represented function. Section 6 (PDF p. 8) concludes that flatness claims require a specified parameterization and a definition that handles model symmetries.",
+  "explanation": "Paper A presents numerical evidence associating large-batch training, sharper measured minima, and lower test accuracy, and interprets sharpness as the source of the gap. Paper B challenges the adequacy of common sharpness measures by changing measured geometry while preserving the prediction function and its generalization. It does not reproduce or overturn all large-batch experiments; it shows that parameter-space sharpness alone is not a parameterization-invariant explanation."
+}
+

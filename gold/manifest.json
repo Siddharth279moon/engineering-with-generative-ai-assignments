@@ -1,0 +1,46 @@
+{
+  "review_status": "approved_by_user",
+  "approved_at": "2026-12-07T06:42:10.651123+00:00",
+  "approval_note": "User approved all three drafts on 2026-12-07 with the specified das-pair2 conflicting_claim and first explanation sentence revisions.",
+  "gold_labels": [
+    {
+      "pair_id": "das-pair1",
+      "path": "gold/reference/das-pair1.json",
+      "sha256": "10b50513cc1e8c6a3cadb70d045cecd9865a6fcd7f793dee9307bc63b290017e"
+    },
+    {
+      "pair_id": "das-pair2",
+      "path": "gold/reference/das-pair2.json",
+      "sha256": "a1b1f996c0d1f21756070354f6561bc5fc0b0d48607183758ee7c747bfea7f4d"
+    },
+    {
+      "pair_id": "das-pair3",
+      "path": "gold/reference/das-pair3.json",
+      "sha256": "fafc25d7c87c5404eeefdcbd6f07c2cb75d616e788205663864154213ee26acb"
+    }
+  ],
+  "abstract_hashes": {
+    "das-pair1-a": "35b5c0a76f4134e50faf2ec21864c46b41baea82f6fecc541bdf0e83f18d2302",
+    "das-pair1-b": "b1d5d3774decde7ba4fd7cc5e5aa7a8b592c833d2c28b23a9b06cc1cbc0eec5a",
+    "das-pair2-a": "00603b88b20e6be079748515e13844b320d7ff698e3ad8efc29f426ea1cf4881",
+    "das-pair2-b": "ab19dce9f9473723bb0dc69c727476e9d74d22792d08d340e1627c8386686360",
+    "das-pair3-a": "ccbce4e5b44145860a7e09f9bdcaec25f2b715996d27cc8e52990b69ab746c70",
+    "das-pair3-b": "c01393a237b47ce976307e264d72a38c1b7dbbd15ffaa922a6f23e5b67377bc5"
+  },
+  "prompt_template_hashes": {
+    "shared.txt": "3fdd72375097fe75dc3c46d856e1e79fc9d544400080b320c5ec9a0df62f654b",
+    "direct.txt": "11b6c1fbc1ba86e2cba746ad4dc3b37ecb8d9950201c89cd78092e3cc3d3f088",
+    "structured.txt": "ebac2a0e453c2bd90ccb78f59c0f3f1ba98b43d7785b887a43f3e2d0108b8bc0"
+  },
+  "request_format_sha256": "927f6521b93d39f538a1d4087fdb619e127f5b9cc535ca90a56f27616329e18a",
+  "generation_options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 512
+  },
+  "selected_model": "qwen2.5:3b",
+  "selected_model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "selected_model_quantization": "Q4_K_M",
+  "model_selection_reason": "Selected because no local model was installed."
+}

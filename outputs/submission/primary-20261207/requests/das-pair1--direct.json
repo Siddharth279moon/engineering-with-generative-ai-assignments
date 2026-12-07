@@ -1,0 +1,48 @@
+{
+  "request_id": "das-pair1--direct",
+  "pair_id": "das-pair1",
+  "strategy": "direct",
+  "payload": {
+    "model": "qwen2.5:3b",
+    "prompt": "Allowed conflict_type values:\n- contradictory_results\n- methodological_disagreement\n- replication_failure\n- definition_scope_mismatch\n- effect_size_disagreement\n- outdated_information\n\nReturn exactly this JSON object with an explanation of 2–4 sentences:\n{\n  \"conflicting_claim\": \"...\",\n  \"conflict_type\": \"...\",\n  \"explanation\": \"...\"\n}\n\nUsing only the supplied abstracts, identify the main scientific disagreement between Paper A and Paper B. Return only the specified JSON object. Do not introduce unsupported facts. If the abstracts leave an important issue unresolved, state that limitation in the explanation.\n\nPaper A:\nAttention mechanisms have seen wide adoption in neural NLP models. In addition to improving predictive performance, these are often touted as affording transparency: models equipped with attention provide a distribution over attended-to input units, and this is often presented (at least implicitly) as communicating the relative importance of inputs. However, it is unclear what relationship exists between attention weights and model outputs. In this work we perform extensive experiments across a variety of NLP tasks that aim to assess the degree to which attention weights provide meaningful “explanations” for predictions. We find that they largely do not. For example, learned attention weights are frequently uncorrelated with gradient-based measures of feature importance, and one can identify very different attention distributions that nonetheless yield equivalent predictions. Our findings show that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Code to reproduce all experiments is available at https://github.com/successar/AttentionExplanation.\n\nPaper B:\nAttention mechanisms play a central role in NLP systems, especially within recurrent neural network (RNN) models. Recently, there has been increasing interest in whether or not the intermediate representations offered by these modules may be used to explain the reasoning for a model’s prediction, and consequently reach insights regarding the model’s decision-making process. A recent paper claims that ‘Attention is not Explanation’ (Jain and Wallace, 2019). We challenge many of the assumptions underlying this work, arguing that such a claim depends on one’s definition of explanation, and that testing it needs to take into account all elements of the model. We propose four alternative tests to determine when/whether attention can be used as explanation: a simple uniform-weights baseline; a variance calibration based on multiple random seed runs; a diagnostic framework using frozen weights from pretrained models; and an end-to-end adversarial attention training protocol. Each allows for meaningful interpretation of attention mechanisms in RNN models. We show that even when reliable adversarial distributions can be found, they don’t perform well on the simple diagnostic, indicating that prior work does not disprove the usefulness of attention mechanisms for explainability.",
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "conflicting_claim": {
+          "type": "string"
+        },
+        "conflict_type": {
+          "type": "string",
+          "enum": [
+            "contradictory_results",
+            "methodological_disagreement",
+            "replication_failure",
+            "definition_scope_mismatch",
+            "effect_size_disagreement",
+            "outdated_information"
+          ]
+        },
+        "explanation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "conflicting_claim",
+        "conflict_type",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 512
+    },
+    "keep_alive": "5m"
+  },
+  "prompt_sha256": "36c7784733e57fd07a44bbaf989023e82279c9d59c413eca7bff09ce5e4cb639",
+  "abstract_a_sha256": "14d0cee18f5ae59658fdd2cd906b4dc7addc72e602d07f198680dab169e9e27d",
+  "abstract_b_sha256": "675f98b6522f951f5e00794bd1e3ca9efda65820206789669cea8fe27577bb26"
+}

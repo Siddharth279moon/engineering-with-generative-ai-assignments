@@ -1,0 +1,140 @@
+{
+  "access_date": "2026-12-07",
+  "extraction": {
+    "tool": "pypdf",
+    "version": "6.1.1",
+    "python": "3.13.7",
+    "page_boundary_marker": "===== PDF PAGE N =====",
+    "normalization": "Removed NUL characters only; otherwise retained pypdf text extraction."
+  },
+  "sources": [
+    {
+      "paper_id": "das-pair1-a",
+      "title": "Attention is not Explanation",
+      "authors": [
+        "Sarthak Jain",
+        "Byron C. Wallace"
+      ],
+      "publication_year": 2019,
+      "venue": "NAACL-HLT",
+      "source_url": "https://aclanthology.org/N19-1357.pdf",
+      "local_pdf": "data/pdfs/das-pair1-a.pdf",
+      "sha256": "3750735a8bfd5f7d960a7cdb1bbdf6e16ac34cf0d449cf5c4bc45e3c3549e607",
+      "bytes": 1206018,
+      "page_count": 14,
+      "pdf_title": "Attention is not Explanation",
+      "version": "ACL Anthology N19-1357 proceedings copy",
+      "identity_check": "Verified against the title block on the first PDF page."
+    },
+    {
+      "paper_id": "das-pair1-b",
+      "title": "Attention is not not Explanation",
+      "authors": [
+        "Sarah Wiegreffe",
+        "Yuval Pinter"
+      ],
+      "publication_year": 2019,
+      "venue": "EMNLP-IJCNLP",
+      "source_url": "https://aclanthology.org/D19-1002.pdf",
+      "local_pdf": "data/pdfs/das-pair1-b.pdf",
+      "sha256": "874e427b9a56ce57360ca360b1dbd07f35ca9d2aad49a39ac5dfb7828e54ffaf",
+      "bytes": 9440120,
+      "page_count": 10,
+      "pdf_title": "Attention is not not Explanation",
+      "version": "ACL Anthology D19-1002 proceedings copy",
+      "identity_check": "Verified against the title block on the first PDF page."
+    },
+    {
+      "paper_id": "das-pair2-a",
+      "title": "Emergent Abilities of Large Language Models",
+      "authors": [
+        "Jason Wei",
+        "Yi Tay",
+        "Rishi Bommasani",
+        "Colin Raffel",
+        "Barret Zoph",
+        "Sebastian Borgeaud",
+        "Dani Yogatama",
+        "Maarten Bosma",
+        "Denny Zhou",
+        "Donald Metzler",
+        "Ed H. Chi",
+        "Tatsunori Hashimoto",
+        "Oriol Vinyals",
+        "Percy Liang",
+        "Jeff Dean",
+        "William Fedus"
+      ],
+      "publication_year": 2022,
+      "venue": "Transactions on Machine Learning Research",
+      "source_url": "https://arxiv.org/pdf/2206.07682",
+      "local_pdf": "data/pdfs/das-pair2-a.pdf",
+      "sha256": "f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+      "bytes": 842905,
+      "page_count": 30,
+      "pdf_title": "",
+      "version": "arXiv:2206.07682v2, 26 October 2022; TMLR publication marked 08/2022",
+      "identity_check": "Verified against the title block on the first PDF page."
+    },
+    {
+      "paper_id": "das-pair2-b",
+      "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+      "authors": [
+        "Rylan Schaeffer",
+        "Brando Miranda",
+        "Sanmi Koyejo"
+      ],
+      "publication_year": 2023,
+      "venue": "NeurIPS",
+      "source_url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/adc98a266f45005c403b8311ca7e8bd7-Paper-Conference.pdf",
+      "local_pdf": "data/pdfs/das-pair2-b.pdf",
+      "sha256": "d9e32b422693044e5f5f0714e7758e4abc6f8f8db763de59ecf25a9b7893207d",
+      "bytes": 1896474,
+      "page_count": 17,
+      "pdf_title": "",
+      "version": "NeurIPS 2023 proceedings copy",
+      "identity_check": "Verified against the title block on the first PDF page."
+    },
+    {
+      "paper_id": "das-pair3-a",
+      "title": "On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima",
+      "authors": [
+        "Nitish Shirish Keskar",
+        "Dheevatsa Mudigere",
+        "Jorge Nocedal",
+        "Mikhail Smelyanskiy",
+        "Ping Tak Peter Tang"
+      ],
+      "publication_year": 2017,
+      "venue": "ICLR",
+      "source_url": "https://arxiv.org/pdf/1609.04836",
+      "local_pdf": "data/pdfs/das-pair3-a.pdf",
+      "sha256": "bcd5497ace654f4dc354a32cfe68cfdf5dc88e823150726d3e6a9cfa680557ad",
+      "bytes": 862436,
+      "page_count": 16,
+      "pdf_title": "",
+      "version": "arXiv:1609.04836v2, 9 February 2017; ICLR 2017 conference version",
+      "identity_check": "Verified against the title block on the first PDF page."
+    },
+    {
+      "paper_id": "das-pair3-b",
+      "title": "Sharp Minima Can Generalize For Deep Nets",
+      "authors": [
+        "Laurent Dinh",
+        "Razvan Pascanu",
+        "Samy Bengio",
+        "Yoshua Bengio"
+      ],
+      "publication_year": 2017,
+      "venue": "ICML",
+      "source_url": "https://proceedings.mlr.press/v70/dinh17b/dinh17b.pdf",
+      "local_pdf": "data/pdfs/das-pair3-b.pdf",
+      "sha256": "154fa0696d7f773f67ddf4e06d542ef44b6092b929cc2e427cdebc0dc826c4e7",
+      "bytes": 1496159,
+      "page_count": 10,
+      "pdf_title": "Sharp Minima Can Generalize For Deep Nets",
+      "version": "PMLR 70 ICML 2017 proceedings copy",
+      "identity_check": "Verified against the title block on the first PDF page."
+    }
+  ]
+}

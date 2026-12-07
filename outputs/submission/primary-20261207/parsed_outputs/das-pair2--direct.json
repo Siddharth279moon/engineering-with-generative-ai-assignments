@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "The existence of emergent abilities in large language models is debated between the two papers.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A argues that large language models exhibit emergent abilities that are not predictable from smaller models, while Paper B proposes that the emergence of these abilities is due to the choice of evaluation metrics. Paper A considers this a fundamental property of scaling AI models, whereas Paper B suggests that the phenomenon is more about the choice of metrics rather than the inherent scaling of the models themselves."
+}

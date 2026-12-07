@@ -1,0 +1,15 @@
+Allowed conflict_type values:
+- contradictory_results
+- methodological_disagreement
+- replication_failure
+- definition_scope_mismatch
+- effect_size_disagreement
+- outdated_information
+
+Return exactly this JSON object with an explanation of 2–4 sentences:
+{
+  "conflicting_claim": "...",
+  "conflict_type": "...",
+  "explanation": "..."
+}
+

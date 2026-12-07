@@ -1,0 +1,82 @@
+{
+  "run_id": "primary-20261207",
+  "evaluation_provenance": [
+    "ai_assisted_user_supplied"
+  ],
+  "rows": [
+    {
+      "pair_id": "das-pair1",
+      "strategy": "direct",
+      "valid_json": "true",
+      "conflict_type_correct": "false",
+      "conflicting_claim_correct": "true",
+      "explanation_score": "4",
+      "evaluator_notes": "Identifies the disputed claim and acknowledges methodological and definitional differences, but omits model-specific caveats. The category is a defensible alternative to the frozen primary label.",
+      "evaluation_provenance": "ai_assisted_user_supplied"
+    },
+    {
+      "pair_id": "das-pair1",
+      "strategy": "structured",
+      "valid_json": "true",
+      "conflict_type_correct": "false",
+      "conflicting_claim_correct": "true",
+      "explanation_score": "3",
+      "evaluator_notes": "Identifies the dispute but confuses poor diagnostic performance of adversarial distributions with attention mechanisms generally. The category remains a defensible alternative.",
+      "evaluation_provenance": "ai_assisted_user_supplied"
+    },
+    {
+      "pair_id": "das-pair2",
+      "strategy": "direct",
+      "valid_json": "true",
+      "conflict_type_correct": "true",
+      "conflicting_claim_correct": "true",
+      "explanation_score": "3",
+      "evaluator_notes": "Captures scaling versus metric choice but overstates the positions and omits important qualifications.",
+      "evaluation_provenance": "ai_assisted_user_supplied"
+    },
+    {
+      "pair_id": "das-pair2",
+      "strategy": "structured",
+      "valid_json": "true",
+      "conflict_type_correct": "true",
+      "conflicting_claim_correct": "true",
+      "explanation_score": "3",
+      "evaluator_notes": "Identifies metric dependence but describes emergent abilities too categorically as artifacts, losing the limited scope of the challenge.",
+      "evaluation_provenance": "ai_assisted_user_supplied"
+    },
+    {
+      "pair_id": "das-pair3",
+      "strategy": "direct",
+      "valid_json": "true",
+      "conflict_type_correct": "true",
+      "conflicting_claim_correct": "true",
+      "explanation_score": "2",
+      "evaluator_notes": "Names the disputed flatness hypothesis but incorrectly attributes support for it to Dinh et al., reversing their position.",
+      "evaluation_provenance": "ai_assisted_user_supplied"
+    },
+    {
+      "pair_id": "das-pair3",
+      "strategy": "structured",
+      "valid_json": "true",
+      "conflict_type_correct": "true",
+      "conflicting_claim_correct": "true",
+      "explanation_score": "2",
+      "evaluator_notes": "Identifies the broad causal claim under dispute but misrepresents Dinh et al. and presents compatible statements as opposing conclusions.",
+      "evaluation_provenance": "ai_assisted_user_supplied"
+    }
+  ],
+  "by_strategy": {
+    "direct": {
+      "valid_json": 3,
+      "exact_category_matches": 2,
+      "claim_correct": 3,
+      "mean_explanation_score": 3.0
+    },
+    "structured": {
+      "valid_json": 3,
+      "exact_category_matches": 2,
+      "claim_correct": 3,
+      "mean_explanation_score": 2.67
+    }
+  }
+}

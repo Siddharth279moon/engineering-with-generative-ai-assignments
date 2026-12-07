@@ -1,0 +1,24 @@
+{
+  "inspected_at": "2026-12-07",
+  "operating_system": "Windows",
+  "python": "3.13.7",
+  "ollama": "0.40.21",
+  "installed_ollama_models_at_selection": [],
+  "selected_model": "qwen2.5:3b",
+  "selection_reason": "No local model was installed, so the assignment's default model was selected before any experimental response was generated.",
+  "installed_after_selection": {
+    "installed_at": "2026-12-07T08:33:59.6957566+05:30",
+    "size_bytes": 1929912432,
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "format": "gguf",
+    "family": "qwen2",
+    "parameter_size": "3.1B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 32768
+  },
+  "processor_identifier": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "logical_processors": 20,
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "gpu_memory_mib": 6144,
+  "nvidia_driver": "591.86"
+}

@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Attention mechanisms do not provide meaningful explanations for model predictions.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A argues that attention weights do not correlate with feature importance and can yield equivalent predictions with different distributions, suggesting that attention mechanisms do not provide meaningful explanations. In contrast, Paper B challenges this conclusion, proposing alternative tests to determine when attention can be used as an explanation. The disagreement stems from differing methodological approaches and definitions of what constitutes an explanation for model predictions."
+}

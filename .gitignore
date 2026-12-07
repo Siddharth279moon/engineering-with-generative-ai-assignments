@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+tmp/
+data/pdfs/*.pdf
+outputs/runs/*
+!outputs/runs/.gitkeep
+report/*.aux
+report/*.log
+report/*.out
+
+

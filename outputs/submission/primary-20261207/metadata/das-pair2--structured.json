@@ -1,0 +1,15 @@
+{
+  "request_id": "das-pair2--structured",
+  "pair_id": "das-pair2",
+  "strategy": "structured",
+  "started_at": "2026-12-07T06:43:34.097159+00:00",
+  "finished_at": "2026-12-07T06:43:35.389888+00:00",
+  "duration_seconds": 1.291,
+  "transport_retries": 0,
+  "completed": true,
+  "valid_json": true,
+  "validation_errors": [],
+  "done_reason": "stop",
+  "prompt_eval_count": 599,
+  "eval_count": 129
+}

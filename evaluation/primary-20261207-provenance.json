@@ -1,0 +1,16 @@
+{
+  "run_id": "primary-20261207",
+  "assessment_type": "ai_assisted_user_supplied",
+  "recorded_at": "2026-12-07",
+  "description": "The six claim-correctness judgments, explanation scores, and evaluator notes were supplied in the task as an AI-assisted assessment. They were checked against the saved model responses before being recorded. They are not represented as independently completed human manual evaluation.",
+  "claim_correctness_definition": "Whether the response identifies the disputed proposition, not whether it explains both papers correctly.",
+  "automatic_fields": [
+    "valid_json",
+    "conflict_type_correct"
+  ],
+  "assessed_fields": [
+    "conflicting_claim_correct",
+    "explanation_score",
+    "evaluator_notes"
+  ]
+}

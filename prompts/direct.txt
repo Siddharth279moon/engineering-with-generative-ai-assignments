@@ -1,0 +1,8 @@
+Using only the supplied abstracts, identify the main scientific disagreement between Paper A and Paper B. Return only the specified JSON object. Do not introduce unsupported facts. If the abstracts leave an important issue unresolved, state that limitation in the explanation.
+
+Paper A:
+{abstract_a}
+
+Paper B:
+{abstract_b}
+

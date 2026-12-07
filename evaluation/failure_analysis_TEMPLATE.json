@@ -1,0 +1,11 @@
+{
+  "pair_id": "REPLACE_WITH_PAIR_ID",
+  "strategy": "REPLACE_WITH_direct_OR_structured",
+  "quoted_passage": "REPLACE_WITH_A_SHORT_EXACT_PASSAGE_FROM_THE_SAVED_RESPONSE",
+  "related_strategy": "REPLACE_WITH_THE_RELATED_STRATEGY",
+  "related_quoted_passage": "REPLACE_WITH_A_SHORT_EXACT_PASSAGE_FROM_THE_RELATED_SAVED_RESPONSE",
+  "analysis": "Explain the genuine mistake, unsupported claim, scope error, or substantive omission.",
+  "reference_contrast": "Contrast it with a precise finding or qualification from the frozen reference evidence.",
+  "possible_cause": "Describe a possible cause without presenting it as established fact."
+}
+

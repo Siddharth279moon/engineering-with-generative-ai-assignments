@@ -1,0 +1,103 @@
+{
+  "pairs": [
+    {
+      "pair_id": "das-pair1",
+      "question": "Under what definitions and experimental tests can attention weights explain predictions in the studied NLP models?",
+      "paper_a": "das-pair1-a",
+      "paper_b": "das-pair1-b"
+    },
+    {
+      "pair_id": "das-pair2",
+      "question": "Do apparently abrupt gains in LLM task performance demonstrate emergent abilities with scale, or can metric choice explain those observations?",
+      "paper_a": "das-pair2-a",
+      "paper_b": "das-pair2-b"
+    },
+    {
+      "pair_id": "das-pair3",
+      "question": "Does parameter-space sharpness reliably explain why trained neural networks generalize differently?",
+      "paper_a": "das-pair3-a",
+      "paper_b": "das-pair3-b"
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "das-pair1-a",
+      "title": "Attention is not Explanation",
+      "authors": ["Sarthak Jain", "Byron C. Wallace"],
+      "year": 2019,
+      "venue": "NAACL-HLT",
+      "metadata_url": "https://aclanthology.org/N19-1357/",
+      "pdf_url": "https://aclanthology.org/N19-1357.pdf",
+      "pdf_path": "data/pdfs/das-pair1-a.pdf",
+      "text_path": "data/extracted/das-pair1-a.txt",
+      "abstract_path": "data/abstracts/das-pair1-a.txt",
+      "version": "ACL Anthology N19-1357 proceedings copy"
+    },
+    {
+      "paper_id": "das-pair1-b",
+      "title": "Attention is not not Explanation",
+      "authors": ["Sarah Wiegreffe", "Yuval Pinter"],
+      "year": 2019,
+      "venue": "EMNLP-IJCNLP",
+      "metadata_url": "https://aclanthology.org/D19-1002/",
+      "pdf_url": "https://aclanthology.org/D19-1002.pdf",
+      "pdf_path": "data/pdfs/das-pair1-b.pdf",
+      "text_path": "data/extracted/das-pair1-b.txt",
+      "abstract_path": "data/abstracts/das-pair1-b.txt",
+      "version": "ACL Anthology D19-1002 proceedings copy"
+    },
+    {
+      "paper_id": "das-pair2-a",
+      "title": "Emergent Abilities of Large Language Models",
+      "authors": ["Jason Wei", "Yi Tay", "Rishi Bommasani", "Colin Raffel", "Barret Zoph", "Sebastian Borgeaud", "Dani Yogatama", "Maarten Bosma", "Denny Zhou", "Donald Metzler", "Ed H. Chi", "Tatsunori Hashimoto", "Oriol Vinyals", "Percy Liang", "Jeff Dean", "William Fedus"],
+      "year": 2022,
+      "venue": "Transactions on Machine Learning Research",
+      "metadata_url": "https://arxiv.org/abs/2206.07682",
+      "pdf_url": "https://arxiv.org/pdf/2206.07682",
+      "pdf_path": "data/pdfs/das-pair2-a.pdf",
+      "text_path": "data/extracted/das-pair2-a.txt",
+      "abstract_path": "data/abstracts/das-pair2-a.txt",
+      "version": "arXiv:2206.07682v2, 26 October 2022; TMLR publication marked 08/2022"
+    },
+    {
+      "paper_id": "das-pair2-b",
+      "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+      "authors": ["Rylan Schaeffer", "Brando Miranda", "Sanmi Koyejo"],
+      "year": 2023,
+      "venue": "NeurIPS",
+      "metadata_url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/adc98a266f45005c403b8311ca7e8bd7-Abstract-Conference.html",
+      "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/adc98a266f45005c403b8311ca7e8bd7-Paper-Conference.pdf",
+      "pdf_path": "data/pdfs/das-pair2-b.pdf",
+      "text_path": "data/extracted/das-pair2-b.txt",
+      "abstract_path": "data/abstracts/das-pair2-b.txt",
+      "version": "NeurIPS 2023 proceedings copy"
+    },
+    {
+      "paper_id": "das-pair3-a",
+      "title": "On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima",
+      "authors": ["Nitish Shirish Keskar", "Dheevatsa Mudigere", "Jorge Nocedal", "Mikhail Smelyanskiy", "Ping Tak Peter Tang"],
+      "year": 2017,
+      "venue": "ICLR",
+      "metadata_url": "https://arxiv.org/abs/1609.04836",
+      "pdf_url": "https://arxiv.org/pdf/1609.04836",
+      "pdf_path": "data/pdfs/das-pair3-a.pdf",
+      "text_path": "data/extracted/das-pair3-a.txt",
+      "abstract_path": "data/abstracts/das-pair3-a.txt",
+      "version": "arXiv:1609.04836v2, 9 February 2017; ICLR 2017 conference version"
+    },
+    {
+      "paper_id": "das-pair3-b",
+      "title": "Sharp Minima Can Generalize For Deep Nets",
+      "authors": ["Laurent Dinh", "Razvan Pascanu", "Samy Bengio", "Yoshua Bengio"],
+      "year": 2017,
+      "venue": "ICML",
+      "metadata_url": "https://proceedings.mlr.press/v70/dinh17b.html",
+      "pdf_url": "https://proceedings.mlr.press/v70/dinh17b/dinh17b.pdf",
+      "pdf_path": "data/pdfs/das-pair3-b.pdf",
+      "text_path": "data/extracted/das-pair3-b.txt",
+      "abstract_path": "data/abstracts/das-pair3-b.txt",
+      "version": "PMLR 70 ICML 2017 proceedings copy"
+    }
+  ]
+}
+

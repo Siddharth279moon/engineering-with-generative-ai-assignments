@@ -1,0 +1,106 @@
+{
+  "run_id": "primary-20261207",
+  "purpose": "Git-friendly submission copy of requests, parsed outputs, and run metadata. Original raw Ollama responses remain in outputs/runs and are not copied here.",
+  "files": [
+    {
+      "path": "outputs/submission/primary-20261207/metadata/das-pair1--direct.json",
+      "sha256": "e8218f0a4cfc4b74a1da292283d127481336d45817c291213c4977775edd1fc7",
+      "bytes": 394
+    },
+    {
+      "path": "outputs/submission/primary-20261207/metadata/das-pair1--structured.json",
+      "sha256": "6c8ff1d029a85351d774e252e2d71800805a8cf921e35bdede64e84453db2869",
+      "bytes": 402
+    },
+    {
+      "path": "outputs/submission/primary-20261207/metadata/das-pair2--direct.json",
+      "sha256": "fbd1267af0c0f83ee0cc38581c13c5effdbde3f7c189505c1cf25c826e98658e",
+      "bytes": 394
+    },
+    {
+      "path": "outputs/submission/primary-20261207/metadata/das-pair2--structured.json",
+      "sha256": "e1c632a0d11b175593e8c819207e32f14519a8fd91e32e7c1d708aa9892adf2f",
+      "bytes": 402
+    },
+    {
+      "path": "outputs/submission/primary-20261207/metadata/das-pair3--direct.json",
+      "sha256": "43ce7a96fc5bbed85c660bd679786440de12992ed9304e83a57a8de79ddbb4e6",
+      "bytes": 393
+    },
+    {
+      "path": "outputs/submission/primary-20261207/metadata/das-pair3--structured.json",
+      "sha256": "a9abcebf2280db3b5573508d828bd7486a4baa021ba9c6b0bdc719bf45e5dc5f",
+      "bytes": 402
+    },
+    {
+      "path": "outputs/submission/primary-20261207/parsed_outputs/das-pair1--direct.json",
+      "sha256": "d5915abb74032211c005101db1c6953a3e0da532b17339d34b46d1c9708362fc",
+      "bytes": 679
+    },
+    {
+      "path": "outputs/submission/primary-20261207/parsed_outputs/das-pair1--structured.json",
+      "sha256": "2a3bcd264411bd416a1b6981e8063e9a12cb5692acf81541b83ea83538062be1",
+      "bytes": 747
+    },
+    {
+      "path": "outputs/submission/primary-20261207/parsed_outputs/das-pair2--direct.json",
+      "sha256": "b44433ef6045d8263ec677714b6cdf041d989113247473f557a4c16aa26c4fda",
+      "bytes": 623
+    },
+    {
+      "path": "outputs/submission/primary-20261207/parsed_outputs/das-pair2--structured.json",
+      "sha256": "55c46af3ee0da9d02db7244310042ac87e6f1fec5257ecf17a097462a9ddce21",
+      "bytes": 682
+    },
+    {
+      "path": "outputs/submission/primary-20261207/parsed_outputs/das-pair3--direct.json",
+      "sha256": "bc9ad1faa765c7d3f34d42f8f54393b0b82a30d86c35a97a19138e008ff69f62",
+      "bytes": 724
+    },
+    {
+      "path": "outputs/submission/primary-20261207/parsed_outputs/das-pair3--structured.json",
+      "sha256": "26ea17e3ea229bfd7e368a5ae94ed85c443448a3d800a687c267cfba5de63efd",
+      "bytes": 673
+    },
+    {
+      "path": "outputs/submission/primary-20261207/requests/das-pair1--direct.json",
+      "sha256": "16f237ecbaebb79e40e77470b302bfc047f42cffa5d70ec203c4eebb65c974e1",
+      "bytes": 4361
+    },
+    {
+      "path": "outputs/submission/primary-20261207/requests/das-pair1--structured.json",
+      "sha256": "01607a80f285f4d94a08aaa85565503921d335ca578e4189ad9f1cf714634185",
+      "bytes": 4619
+    },
+    {
+      "path": "outputs/submission/primary-20261207/requests/das-pair2--direct.json",
+      "sha256": "28c4cf117ad4b9a0832074b8c41f36d9c17f016cb30c1f50daeea7ae67d74951",
+      "bytes": 4191
+    },
+    {
+      "path": "outputs/submission/primary-20261207/requests/das-pair2--structured.json",
+      "sha256": "cb0047f384b7d7e4ae71159175cc5d65ab620be9aa4e09ace2a736efb0a1befd",
+      "bytes": 4449
+    },
+    {
+      "path": "outputs/submission/primary-20261207/requests/das-pair3--direct.json",
+      "sha256": "6428bf9c88def739a31498b56c30a0d48f9075ef0ae323468faa0a277e427f73",
+      "bytes": 4017
+    },
+    {
+      "path": "outputs/submission/primary-20261207/requests/das-pair3--structured.json",
+      "sha256": "4e19e66799c0f98be2ee3d1cb852a9371be519778fba26f496679d3552e8396e",
+      "bytes": 4275
+    },
+    {
+      "path": "outputs/submission/primary-20261207/run_config.json",
+      "sha256": "1e80b3fb618d2fa07510996a06f461b4633a40d231baa8b46aaffea46b232538",
+      "bytes": 4023
+    },
+    {
+      "path": "outputs/submission/primary-20261207/summary.json",
+      "sha256": "bdb71a78e6b592e024d3155e99960b8f6052cb2df247fe1175884ad86f9a4cb6",
+      "bytes": 2939
+    }
+  ]
+}

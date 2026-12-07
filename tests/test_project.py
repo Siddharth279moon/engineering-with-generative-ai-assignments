@@ -135,9 +135,10 @@ class EvaluationAndReportTests(unittest.TestCase):
         pdf_path = ROOT / "output" / "pdf" / "report.pdf"
         self.assertEqual(2, len(PdfReader(pdf_path).pages))
         source = (ROOT / "report" / "report.md").read_text(encoding="utf-8")
-        self.assertIn("scores began as AI-assisted suggestions and were reviewed and accepted", source)
+        self.assertIn("six scores began as AI-assisted suggestions", source)
+        self.assertIn("I checked them and agreed with them", source)
         self.assertIn("note wording", source)
-        self.assertIn("Both sharp-minima responses", source)
+        self.assertIn("Both sharp-minima answers get Paper B's position wrong", source)
         self.assertNotIn("generally better", source)
 
     def test_submission_zip_contents_and_exclusions(self) -> None:

@@ -82,7 +82,7 @@ def build_final_report(run_id: str) -> tuple[Path, Path, int]:
             "ChatGPT helped identify the paper pairs and plan the experiment; Codex assisted with "
             "implementation, evidence checks, note wording, and report drafting; "
             f"{read_json(ROOT / 'outputs' / 'runs' / run_id / 'run_config.json')['model']} was the evaluated local model. "
-            "The scores began as AI-assisted suggestions and were reviewed and accepted."
+            "The six scores began as AI-assisted suggestions. I checked them and agreed with them."
         )
     elif assessment_type == "ai_assisted_user_supplied":
         disclosure = (
@@ -124,11 +124,17 @@ def build_final_report(run_id: str) -> tuple[Path, Path, int]:
 
 ## Pair selection
 
-Candidate pairs came from ChatGPT suggestions. Their disagreements were checked against the published abstracts and relevant full-text sections before the reference answers were frozen. **Pair 1:** Jain and Wallace, *Attention is not Explanation* (NAACL-HLT 2019), and Wiegreffe and Pinter, *Attention is not not Explanation* (EMNLP-IJCNLP 2019), disagree about which definitions and model-aware tests justify attention as explanation. **Pair 2:** Wei et al., *Emergent Abilities of Large Language Models* (TMLR 2022), and Schaeffer, Miranda, and Koyejo, *Are Emergent Abilities of Large Language Models a Mirage?* (NeurIPS 2023), disagree about whether abrupt measured gains reflect scaling or evaluation choices. **Pair 3:** Keskar et al., *On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima* (ICLR 2017), and Dinh et al., *Sharp Minima Can Generalize For Deep Nets* (ICML 2017), disagree about whether parameter-space sharpness reliably explains generalization. Each pair concerns a substantive interpretation of the reported evidence.
+ChatGPT suggested candidate pairs. The published abstracts and relevant sections of the papers were checked before the reference labels were frozen.
+
+**Pair 1:** Jain and Wallace, *Attention is not Explanation* (NAACL-HLT 2019), and Wiegreffe and Pinter, *Attention is not not Explanation* (EMNLP-IJCNLP 2019). They disagree about how attention weights should be tested and what counts as an explanation.
+
+**Pair 2:** Wei et al., *Emergent Abilities of Large Language Models* (TMLR 2022), and Schaeffer, Miranda, and Koyejo, *Are Emergent Abilities of Large Language Models a Mirage?* (NeurIPS 2023). They disagree about whether sudden gains with scale show new abilities or partly reflect the evaluation metric.
+
+**Pair 3:** Keskar et al., *On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima* (ICLR 2017), and Dinh et al., *Sharp Minima Can Generalize For Deep Nets* (ICML 2017). They disagree about whether measured sharpness explains generalization. Dinh et al. show why the answer depends on how sharpness is defined.
 
 ## Experiment and prompts
 
-The evaluated system was {model_description} through {ollama_description}. It received the published abstracts in a fixed A/B order. Both strategies used temperature 0, seed 42, `num_ctx=8192`, `num_predict=512`, non-streamed generation, and the same JSON schema. These settings reduce variation but do not imply perfect determinism.
+The model was {model_description}, run through {ollama_description}. Each prompt received the same published abstracts in the same A/B order. Both strategies used temperature 0, seed 42, `num_ctx=8192`, `num_predict=512`, non-streamed generation, and the same JSON schema. These settings reduce variation, though they do not guarantee identical results on another machine.
 
 **Shared instructions:** "{shared}"
 
@@ -142,15 +148,17 @@ The evaluated system was {model_description} through {ollama_description}. It re
 
 {table}
 
-All six responses identified the disputed proposition under the assessment definition, but this does not mean they explained both papers correctly. The direct strategy produced {direct['valid_json']}/3 valid objects, {direct['exact_category_matches']}/3 exact category matches, and a mean explanation score of {direct['mean_explanation_score']}; the structured strategy produced {structured['valid_json']}/3, {structured['exact_category_matches']}/3, and {structured['mean_explanation_score']}. The two attention responses used `methodological_disagreement` instead of the frozen `definition_scope_mismatch`; the assessment treats this as defensible category ambiguity, not automatically as scientific error. With only three purposively selected pairs, these descriptive differences do not establish general superiority for either prompt.
+All six responses found the disputed claim, but some explained the papers incorrectly. The direct prompt gave {direct['valid_json']}/3 valid JSON answers, {direct['exact_category_matches']}/3 exact category matches, and a mean explanation score of {direct['mean_explanation_score']}. The structured prompt gave {structured['valid_json']}/3 valid JSON answers, {structured['exact_category_matches']}/3 exact category matches, and a mean score of {structured['mean_explanation_score']}.
 
-Both sharp-minima responses misattribute Paper B's position. The structured response states, "{failure['quoted_passage']}" The direct response similarly says, "{failure['related_quoted_passage']}." {failure['analysis']} {failure['reference_contrast']} {failure['possible_cause']}
+Both attention answers used `methodological_disagreement` where the reference label used `definition_scope_mismatch`. The alternative category is reasonable because the papers also differ in their tests. An exact-category miss is therefore different from an incorrect account of the science. Three pairs cannot show which prompt would work better on other papers.
+
+Both sharp-minima answers get Paper B's position wrong. The structured answer says, "{failure['quoted_passage']}" The direct answer says, "{failure['related_quoted_passage']}." These statements reverse Dinh et al.'s conclusion. Dinh et al. question whether common measures of sharpness can explain generalization by themselves. Section 4.3 (PDF p. 6) gives equivalent rectifier networks with equal generalization but high full-space epsilon-sharpness. Section 6 (PDF p. 8) says flatness claims need a specified parameterization and more context. The abstract states the earlier flat-minima hypothesis before criticizing it. That order may have contributed to the model's mistake, but the saved answers do not establish the cause.
 
 ## Abstract sufficiency and limitations
 
-The abstracts identify each broad disagreement, but full text supplies qualifications needed for evaluation. The attention papers distinguish plausible from faithful explanation and test model-aware alternatives. The emergence critique states in its limitations that it does not rule out all emergent abilities. Dinh et al. also note that their fixed-parameterization construction was not shown for Keskar et al.'s random-subspace sharpness measure. These omissions make abstracts adequate for topic-level conflict detection but insufficient for a fully evidenced explanation.
+The abstracts show the broad disagreements, but leave out details needed to judge the answers. The attention papers distinguish a plausible explanation from a faithful one and use different tests. The emergence critique says it does not rule out every emergent ability. Dinh et al. say their construction was not shown for the random-subspace sharpness measure used by Keskar et al. Abstracts were enough to find the topic of each conflict, but not enough to explain every qualification.
 
-The dataset is small and purposively selected, and all three pairs emphasize methodology or interpretation, which limits category diversity. Exact category matching can penalize a defensible alternative label. The papers are well known and may have appeared in model training data; restricting prompts to abstracts does not prove that the model relied only on them. Assignment 2 could add passage retrieval to supply full-text evidence, but no retrieval system was implemented here.
+This is a small, selected set of papers. All three disagreements concern methods or interpretation, so it does not test many conflict types. The model may also have encountered these papers during training; an abstract-only prompt cannot rule that out. Assignment 2 can use passages from the full papers to check the evidence more closely.
 
 Tool and evaluation disclosure: {disclosure}
 """

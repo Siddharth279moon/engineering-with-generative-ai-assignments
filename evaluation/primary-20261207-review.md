@@ -59,7 +59,7 @@ Automatic validity: `True`; exact category match: `False`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 4
-- `evaluator_notes`: It identifies the main disagreement and notices both the methodological and definitional issues. It misses some details about the individual models, but the category is still a reasonable alternative to the reference label.
+- `evaluator_notes`: It gets the disagreement about tests and definitions, but misses some limits of the individual models. Its category is reasonable even though it differs from the reference label.
 - `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair1 — structured
@@ -106,7 +106,7 @@ Automatic validity: `True`; exact category match: `False`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 3
-- `evaluator_notes`: It finds the main disagreement, but it treats poor diagnostic performance on adversarial attention distributions as a general problem with attention mechanisms. The category is still a reasonable alternative.
+- `evaluator_notes`: It gets the main point, but treats poor results from adversarial attention tests as a general failure of attention. The category is still reasonable.
 - `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair2 — direct
@@ -153,7 +153,7 @@ Automatic validity: `True`; exact category match: `True`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 3
-- `evaluator_notes`: It identifies the disagreement about scaling and metric choice. However, it makes both papers sound more definite than they are and leaves out important qualifications.
+- `evaluator_notes`: It gets the scaling versus metric question, but makes both papers sound too certain and leaves out important qualifications.
 - `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair2 — structured
@@ -200,7 +200,7 @@ Automatic validity: `True`; exact category match: `True`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 3
-- `evaluator_notes`: It correctly notices that the result depends on the metric, but it presents emergent abilities too broadly as artifacts. Paper B makes a more limited challenge.
+- `evaluator_notes`: It gets the role of the metric, but goes too far by calling emergent abilities artifacts in general. Paper B challenges a narrower set of cases.
 - `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair3 — direct
@@ -247,7 +247,7 @@ Automatic validity: `True`; exact category match: `True`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 2
-- `evaluator_notes`: It identifies the flatness claim being disputed, but it wrongly says that Dinh et al. support this claim. This reverses Paper B's actual conclusion.
+- `evaluator_notes`: It names the flatness claim, but says Dinh et al. support it. They actually challenge it, so the explanation reverses Paper B's position.
 - `evaluation_provenance`: ai_assisted_reviewed
 
 ## das-pair3 — structured
@@ -294,5 +294,5 @@ Automatic validity: `True`; exact category match: `True`
 
 - `conflicting_claim_correct`: true
 - `explanation_score`: 2
-- `evaluator_notes`: It finds the broad causal claim, but it misrepresents Dinh et al. It also treats some compatible statements as opposing conclusions.
+- `evaluator_notes`: It identifies the broad claim, but gets Dinh et al.'s position wrong. It also treats some compatible statements as opposing conclusions.
 - `evaluation_provenance`: ai_assisted_reviewed

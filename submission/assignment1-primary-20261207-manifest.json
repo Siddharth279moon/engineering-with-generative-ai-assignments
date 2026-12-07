@@ -1,7 +1,7 @@
 {
   "assignment": "Assignment 1: Detecting Scientific Conflicts with Prompting",
   "run_id": "primary-20261207",
-  "created_at": "2026-12-07T14:41:44.316269+00:00",
+  "created_at": "2026-12-07T17:28:20.680299+00:00",
   "evaluation_provenance": "ai_assisted_reviewed",
   "root_in_zip": "assignment1",
   "excluded": [
@@ -106,18 +106,18 @@
     },
     {
       "path": "evaluation/primary-20261207-review.md",
-      "sha256": "6dc61c25254921510d9329203f18d7501a1e3bcc30d65b219498ede44351accd",
-      "bytes": 22882
+      "sha256": "7310967ab8684c57be3d7535cb87df6278b2027fd91dd6324cc92017f48c488e",
+      "bytes": 22711
     },
     {
       "path": "evaluation/primary-20261207-summary.json",
-      "sha256": "4dcb8592acfbdf8995ef5378fb63aa297669bfc4ba7f3c0c46de54e18f180ad8",
-      "bytes": 3255
+      "sha256": "cd6834a4a7f1860714248964ebe8756906c98b01c0c5bde73ef0b7bdda440e08",
+      "bytes": 3084
     },
     {
       "path": "evaluation/primary-20261207.csv",
-      "sha256": "24c42da50925cdbf70d6808bfa7868a52453e084e55459740b65cf6e79e7f385",
-      "bytes": 1540
+      "sha256": "a48154b4661ee5c1e8abcc65dbdd16e99ba764c80e80bfb863b49254600cbe7d",
+      "bytes": 1369
     },
     {
       "path": "gold/manifest.json",
@@ -141,8 +141,8 @@
     },
     {
       "path": "output/pdf/report.pdf",
-      "sha256": "63bfeaa55d21bcc034b4e81f821412b37afaf2812c35718b32670bf8ac0c25e8",
-      "bytes": 7240
+      "sha256": "8dc292875c99cc0887aed57913566e7d69dfc7445f432ee93a3705965af8d564",
+      "bytes": 6964
     },
     {
       "path": "outputs/submission/primary-20261207/metadata/das-pair1--direct.json",
@@ -271,8 +271,8 @@
     },
     {
       "path": "report/report.md",
-      "sha256": "229a013e3998ad23403845a29b87977efd9b46d11cde85d6c81ecacf49cc9455",
-      "bytes": 6435
+      "sha256": "ea23a9535741c9507a4e0eba707c67604d8d953a8e9643808215cc29637a2b2a",
+      "bytes": 6063
     },
     {
       "path": "REPOSITORY.txt",
@@ -316,8 +316,8 @@
     },
     {
       "path": "src/final_report.py",
-      "sha256": "f6a466fafc2acfeba9018a7783024b34c3ceb098ccbd27afb97cd5bd7ab2e6bc",
-      "bytes": 11172
+      "sha256": "d346e96f12bd3e4a24d9a55e40ee419b508b42e6d3b807170f27706bf47c148b",
+      "bytes": 11433
     },
     {
       "path": "src/freeze_gold.py",
@@ -356,8 +356,8 @@
     },
     {
       "path": "tests/test_project.py",
-      "sha256": "5bdb1b49aacefd6b571014e92837dd6c74707a30ec6aaedff44b15e85e5936f3",
-      "bytes": 8169
+      "sha256": "355ea3d5fff507f4922169f3cff57025a0ab7c72a27cb2bd1b304e44bc6da435",
+      "bytes": 8238
     }
   ]
 }
